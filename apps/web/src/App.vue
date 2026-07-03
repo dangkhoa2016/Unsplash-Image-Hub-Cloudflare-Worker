@@ -1,18 +1,10 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue';
+import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useAuthStore } from '@/stores/auth';
 import AppToast from '@/components/AppToast.vue';
+import AppErrorBoundary from '@/components/AppErrorBoundary.vue';
 
 const { locale } = useI18n();
-const auth = useAuthStore();
-
-onMounted(() => {
-  // Restore session if a refresh token is in localStorage.
-  auth.restore().catch(() => {
-    /* silent */
-  });
-});
 
 watch(locale, (val) => {
   if (typeof document !== 'undefined') {
@@ -22,7 +14,8 @@ watch(locale, (val) => {
 </script>
 
 <template>
-  <RouterView />
+  <AppErrorBoundary name="RouterView">
+    <RouterView />
+  </AppErrorBoundary>
   <AppToast />
 </template>
-
