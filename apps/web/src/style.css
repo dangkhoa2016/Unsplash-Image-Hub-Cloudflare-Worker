@@ -1,0 +1,24 @@
+/* Tailwind v4 — CSS-first config */
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", "Roboto Mono", monospace;
+
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9eaff;
+  --color-brand-500: #2f6df3;
+  --color-brand-600: #1e57dd;
+  --color-brand-700: #1946b4;
+}
+
+html, body, #app { min-height: 100%; }
+
+/* simple skeleton */
+@keyframes pulse-skel {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.skeleton { @apply animate-pulse bg-slate-200 dark:bg-slate-800 rounded; }
