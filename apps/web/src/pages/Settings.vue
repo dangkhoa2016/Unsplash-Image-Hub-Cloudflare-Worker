@@ -9,10 +9,12 @@ const { t } = useI18n();
 const items = ref<
   Array<{
     key: string;
-    value: unknown;
+    value: string;
+    type: 'string' | 'number' | 'boolean' | 'json';
     description: string | null;
-    updated_at: number;
-    updated_by: number | null;
+    isPublic: boolean;
+    updatedBy: string | null;
+    updatedAt: number;
   }>
 >([]);
 const editing = reactive<Record<string, string>>({}); // key -> raw JSON string
@@ -50,7 +52,7 @@ const save = async (key: string) => {
   err.value = null;
   saving[key] = true;
   try {
-    await api.settings.update(key, JSON.parse(editing[key]));
+    await api.settings.update({ [key]: JSON.parse(editing[key]) });
     savedKeys.add(key);
     setTimeout(() => savedKeys.delete(key), 1500);
     await load();
@@ -99,7 +101,7 @@ onMounted(load);
             </p>
           </div>
           <div class="text-xs text-slate-500 dark:text-slate-400">
-            {{ t('settings.updated_at') }}: {{ formatTime(it.updated_at) }}
+            {{ t('settings.updated_at') }}: {{ formatTime(it.updatedAt) }}
           </div>
         </header>
 

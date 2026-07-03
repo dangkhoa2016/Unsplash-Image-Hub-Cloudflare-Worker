@@ -55,6 +55,7 @@
       "license": "Bản quyền",
       "photographer": "Tác giả",
       "mime_type": "Định dạng",
+      "sha256": "SHA-256",
       "open_source": "Mở URL nguồn"
     }
   },

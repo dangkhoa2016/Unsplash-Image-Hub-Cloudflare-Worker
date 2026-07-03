@@ -12,3 +12,12 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    public?: boolean;
+    admin?: boolean;
+  }
+}
+
+export {};

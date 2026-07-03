@@ -10,7 +10,15 @@ import type { ImageLicense } from '@app/shared';
 
 const { t } = useI18n();
 
-const licenses: ImageLicense[] = ['CC0', 'CC-BY', 'CC-BY-SA', 'CC-BY-NC', 'Royalty-Free', 'Editorial', 'Other'];
+const licenses: ImageLicense[] = [
+  'CC0',
+  'CC-BY',
+  'CC-BY-SA',
+  'CC-BY-NC',
+  'Royalty-Free',
+  'Editorial',
+  'Other',
+];
 
 const filters = reactive({
   q: '',
@@ -21,12 +29,14 @@ const filters = reactive({
 
 const { data, loading, error } = useImages(computed(() => ({ ...filters })));
 
-const total = computed(() => data.value?.total ?? 0);
-
-watch(
-  () => [filters.q, filters.license],
-  () => { filters.page = 1; }
+const pagination = computed(
+  () => data.value?.pagination ?? { page: 1, totalPages: 1, total: 0, limit: 24 }
 );
+const total = computed(() => pagination.value.total);
+
+watch([() => filters.q, () => filters.license], () => {
+  filters.page = 1;
+});
 </script>
 
 <template>
@@ -54,7 +64,11 @@ watch(
     </div>
 
     <div v-if="loading" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-      <div v-for="i in 8" :key="i" class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden animate-pulse">
+      <div
+        v-for="i in 8"
+        :key="i"
+        class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden animate-pulse"
+      >
         <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800" />
         <div class="p-3 space-y-2">
           <div class="h-4 bg-slate-100 dark:bg-slate-800 rounded w-3/4" />
@@ -74,7 +88,7 @@ watch(
     <div class="mt-6">
       <AppPagination
         :page="filters.page"
-        :total="total"
+        :totalPages="pagination.totalPages"
         @update:page="filters.page = $event"
       />
     </div>

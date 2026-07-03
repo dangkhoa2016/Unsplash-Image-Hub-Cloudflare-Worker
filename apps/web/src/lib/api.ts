@@ -1,12 +1,10 @@
-import { persistLocale } from '@/i18n';
-
 const STORAGE_KEY_ACCESS = 'cf-worker:access';
 const STORAGE_KEY_REFRESH = 'cf-worker:refresh';
 const API_PREFIX = '/api/v1';
 
 const baseUrl = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '');
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     public status: number,
     public code: string,
@@ -19,11 +17,11 @@ class ApiError extends Error {
 
 const getAccess = () => localStorage.getItem(STORAGE_KEY_ACCESS) ?? '';
 const getRefresh = () => localStorage.getItem(STORAGE_KEY_REFRESH) ?? '';
-const setTokens = (a: string, r: string) => {
+export const setTokens = (a: string, r: string) => {
   localStorage.setItem(STORAGE_KEY_ACCESS, a);
   localStorage.setItem(STORAGE_KEY_REFRESH, r);
 };
-const clearTokens = () => {
+export const clearTokens = () => {
   localStorage.removeItem(STORAGE_KEY_ACCESS);
   localStorage.removeItem(STORAGE_KEY_REFRESH);
 };
@@ -32,6 +30,54 @@ interface RequestOpts extends Omit<RequestInit, 'body'> {
   json?: unknown;
   query?: Record<string, string | number | boolean | undefined>;
   skipAuthRetry?: boolean;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface LoginResult {
+  accessToken: string;
+  refreshToken: string;
+  user: {
+    id: string;
+    email: string;
+    username: string;
+    role: 'admin' | 'user' | 'viewer';
+  };
+}
+
+export interface UserPublic {
+  id: string;
+  email: string;
+  username: string;
+  role: 'admin' | 'user' | 'viewer';
+}
+
+export interface ImageListItem {
+  id: string;
+  imageId: string;
+  filename: string;
+  title: string | null;
+  description: string | null;
+  width: number | null;
+  height: number | null;
+  resolution: string | null;
+  mimeType: string | null;
+  license:
+    'CC0' | 'CC-BY' | 'CC-BY-SA' | 'CC-BY-NC' | 'Royalty-Free' | 'Editorial' | 'Other' | null;
+  photographer: string | null;
+  sourceUrl: string;
+  storageKey: string | null;
+  checksumSha256: string | null;
+  sizeBytes: number | null;
+  status: 'active' | 'archived' | 'pending';
+  createdAt: number;
+  updatedAt: number;
+  tags: string[];
 }
 
 const buildUrl = (path: string, query?: RequestOpts['query']) => {
@@ -55,13 +101,12 @@ async function raw(path: string, opts: RequestOpts = {}): Promise<Response> {
     headers.set('Authorization', `Bearer ${access}`);
   }
 
-  const url = buildUrl(path, opts.query);
   const fetchOpts: RequestInit = {
     ...opts,
     headers,
-    body: opts.json !== undefined ? JSON.stringify(opts.json) : (opts as RequestInit).body,
+    body: opts.json !== undefined ? JSON.stringify(opts.json) : undefined,
   };
-  return fetch(url, fetchOpts);
+  return fetch(buildUrl(path, opts.query), fetchOpts);
 }
 
 async function request<T = unknown>(path: string, opts: RequestOpts = {}): Promise<T> {
@@ -75,9 +120,10 @@ async function request<T = unknown>(path: string, opts: RequestOpts = {}): Promi
     try {
       body = await res.json();
     } catch {
-      /* ignore */
+      // best-effort parse
     }
-    const code = body?.error ?? body?.code ?? 'http_error';
+    const errors = body?.errors as string[] | undefined;
+    const code = errors?.[0] ?? 'http_error';
     const msg = body?.message ?? `request failed (${res.status})`;
     if (res.status === 401) clearTokens();
     throw new ApiError(res.status, code, msg, body?.details);
@@ -115,52 +161,43 @@ async function tryRefresh(): Promise<boolean> {
 
 export const api = {
   auth: {
-    me: () =>
-      request<{ id: string; email: string; username: string; role: 'admin' | 'user' | 'viewer' }>(
-        `${API_PREFIX}/auth/me`
-      ),
-    login: (username: string, password: string) =>
-      request<{ accessToken: string; refreshToken: string; expiresIn: number }>(
-        `${API_PREFIX}/auth/login`,
-        { method: 'POST', json: { email: username, password } }
-      ),
-    logout: () =>
-      request<{ revoked: boolean }>(`${API_PREFIX}/auth/logout`, { method: 'POST' }),
+    me: () => request<UserPublic>(`${API_PREFIX}/auth/me`),
+    login: (email: string, password: string) =>
+      request<LoginResult>(`${API_PREFIX}/auth/login`, {
+        method: 'POST',
+        json: { email, password },
+      }),
+    logout: () => request<{ revoked: boolean }>(`${API_PREFIX}/auth/logout`, { method: 'POST' }),
   },
 
   images: {
     list: (query: Record<string, string | number | boolean | undefined>) =>
-      request<{ items: any[]; total: number; page: number; limit: number }>(
-        `${API_PREFIX}/images`,
-        { query }
-      ),
-    get: (id: string) => request<any>(`${API_PREFIX}/images/${id}`),
+      request<{ items: ImageListItem[]; pagination: PaginationMeta }>(`${API_PREFIX}/images`, {
+        query,
+      }),
+    get: (id: string) => request<ImageListItem>(`${API_PREFIX}/images/${id}`),
     create: (input: Record<string, unknown>) =>
-      request<any>(`${API_PREFIX}/images`, { method: 'POST', json: input }),
+      request<ImageListItem>(`${API_PREFIX}/images`, { method: 'POST', json: input }),
     update: (id: string, input: Record<string, unknown>) =>
-      request<any>(`${API_PREFIX}/images/${id}`, { method: 'PATCH', json: input }),
+      request<ImageListItem>(`${API_PREFIX}/images/${id}`, { method: 'PATCH', json: input }),
     remove: (id: string) =>
       request<{ deleted: boolean }>(`${API_PREFIX}/images/${id}`, { method: 'DELETE' }),
   },
 
   settings: {
     list: (admin?: boolean) =>
-      request<{ items: any[] }>(`${API_PREFIX}/settings`, {
-        query: admin ? { admin: 'true' } : undefined,
-      }),
-    update: (keyOrBody: string | Record<string, unknown>, value?: unknown) =>
-      request<any>(`${API_PREFIX}/settings`, {
-        method: 'PATCH',
-        json: typeof keyOrBody === 'string' ? { [keyOrBody]: value } : keyOrBody,
-      }),
+      request<{
+        items: Array<{
+          key: string;
+          value: string;
+          type: 'string' | 'number' | 'boolean' | 'json';
+          description: string | null;
+          isPublic: boolean;
+          updatedBy: string | null;
+          updatedAt: number;
+        }>;
+      }>(`${API_PREFIX}/settings`, { query: admin ? { admin: 'true' } : undefined }),
+    update: (body: Record<string, unknown>) =>
+      request<any>(`${API_PREFIX}/settings`, { method: 'PATCH', json: body }),
   },
-};
-
-export {
-  ApiError,
-  setTokens,
-  clearTokens,
-  getAccess,
-  getRefresh,
-  persistLocale as _unused_to_keep_tree,
 };

@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query';
-import { api } from '@/lib/api';
+import { api, type PaginationMeta, type ImageListItem } from '@/lib/api';
 import { computed, type Ref } from 'vue';
 
 export interface ImageFilters {
@@ -12,6 +12,11 @@ export interface ImageFilters {
   sort?: string;
 }
 
+interface ImageListResult {
+  items: ImageListItem[];
+  pagination: PaginationMeta;
+}
+
 export function useImages(filters: Ref<ImageFilters>) {
   const queryClient = useQueryClient();
 
@@ -19,8 +24,15 @@ export function useImages(filters: Ref<ImageFilters>) {
 
   const listQuery = useQuery({
     queryKey,
-    queryFn: () => api.images.list(filters.value as unknown as Record<string, string | number | boolean | undefined>),
+    queryFn: () =>
+      api.images.list(
+        filters.value as unknown as Record<string, string | number | boolean | undefined>
+      ),
   });
+
+  const data = computed<ImageListResult | null>(() => listQuery.data.value ?? null);
+  const loading = computed(() => listQuery.isLoading.value);
+  const error = computed(() => listQuery.error.value?.message ?? null);
 
   const createMutation = useMutation({
     mutationFn: (input: Record<string, unknown>) => api.images.create(input),
@@ -39,9 +51,9 @@ export function useImages(filters: Ref<ImageFilters>) {
   });
 
   return {
-    data: computed(() => listQuery.data.value ?? null),
-    loading: computed(() => listQuery.isLoading.value),
-    error: computed(() => listQuery.error.value?.message ?? null),
+    data,
+    loading,
+    error,
     refetch: listQuery.refetch,
     createMutation,
     updateMutation,

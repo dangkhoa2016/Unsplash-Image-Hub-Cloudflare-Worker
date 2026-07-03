@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{
+import { ref, watch } from 'vue';
+
+const props = defineProps<{
   q: string;
   license: string;
   licenses: string[];
@@ -8,16 +10,30 @@ const emit = defineEmits<{
   'update:q': [value: string];
   'update:license': [value: string];
 }>();
+
+const searchInput = ref(props.q);
+
+watch(
+  () => props.q,
+  (v) => {
+    searchInput.value = v;
+  }
+);
+
+let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+watch(searchInput, (val) => {
+  if (debounceTimer) clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => emit('update:q', val), 300);
+});
 </script>
 
 <template>
   <div class="flex flex-col sm:flex-row gap-2">
     <input
-      :value="q"
+      v-model="searchInput"
       type="search"
       :placeholder="$t('images.search')"
       class="flex-1 px-3 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
-      @input="emit('update:q', ($event.target as HTMLInputElement).value)"
     />
     <select
       :value="license"

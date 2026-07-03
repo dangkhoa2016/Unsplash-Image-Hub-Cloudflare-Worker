@@ -11,9 +11,9 @@ const err = ref<string | null>(null);
 const load = async () => {
   err.value = null;
   try {
-    const list = await api.images.list({ page: 1, page_size: 1 });
+    const list = await api.images.list({ page: 1, limit: 1 });
     stats.value = {
-      images: list.total,
+      images: list.pagination.total,
       refresh_tokens: 0, // not exposed as a public endpoint intentionally
       admins: 0,
     };

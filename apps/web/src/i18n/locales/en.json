@@ -55,6 +55,7 @@
       "license": "License",
       "photographer": "Photographer",
       "mime_type": "MIME type",
+      "sha256": "SHA-256",
       "open_source": "Open source URL"
     }
   },
