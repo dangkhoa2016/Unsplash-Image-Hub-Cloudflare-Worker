@@ -1,0 +1,5 @@
+# Copy to `.dev.vars` for local dev. Never commit secrets.
+# Set production secrets via: `wrangler secret put NAME`
+
+JWT_ACCESS_SECRET="change-me-to-a-long-random-string-min-32-chars"
+JWT_REFRESH_SECRET="another-long-random-string-min-32-chars"
