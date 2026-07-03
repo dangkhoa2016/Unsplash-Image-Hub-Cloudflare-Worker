@@ -2,6 +2,7 @@
 import { onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/stores/auth';
+import AppToast from '@/components/AppToast.vue';
 
 const { locale } = useI18n();
 const auth = useAuthStore();
@@ -22,4 +23,6 @@ watch(locale, (val) => {
 
 <template>
   <RouterView />
+  <AppToast />
 </template>
+
