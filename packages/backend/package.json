@@ -1,38 +1,28 @@
-{
-  "name": "@image-hub/backend",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint src/",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "admin:create": "tsx scripts/create-admin.ts",
-    "admin:create:prod": "tsx scripts/create-admin.ts --remote",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply image-hub-db --local",
-    "db:migrate:prod": "wrangler d1 migrations apply image-hub-db --remote",
-    "db:seed:local": "wrangler d1 execute image-hub-db --local --file=./seeds/seed.sql",
-    "db:seed:prod": "wrangler d1 execute image-hub-db --remote --file=./seeds/seed.sql",
-    "db:studio": "drizzle-kit studio"
-  },
-  "dependencies": {
-    "@app/shared": "workspace:*",
-    "hono": "^4.12.0",
-    "drizzle-orm": "^0.36.0",
-    "hash-wasm": "^4.12.0",
-    "zod": "^4.4.3"
-  },
-  "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260703.1",
-    "@hono/zod-validator": "^0.4.0",
-    "drizzle-kit": "^0.28.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "vitest": "^2.1.0",
-    "wrangler": "^4.107.0"
-  }
-}
+37 matches in 1 files:
+
+1:{
+2:"name": "@image-hub/backend",
+3:"version": "1.0.0",
+4:"private": true,
+5:"type": "module",
+6:"scripts": {
+7:"dev": "wrangler dev",
+8:"deploy": "wrangler deploy",
+9:"typecheck": "tsc --noEmit",
+10:"lint": "eslint src/",
+11:"test": "vitest run",
+12:"test:watch": "vitest",
+13:"admin:create": "tsx scripts/create-admin.ts",
+14:"admin:create:prod": "tsx scripts/create-admin.ts --remote",
+15:"db:generate": "drizzle-kit generate",
+16:"db:migrate:local": "wrangler d1 migrations apply image-hub-db --local",
+17:"db:migrate:prod": "wrangler d1 migrations apply image-hub-db --remote",
+18:"db:seed:local": "wrangler d1 execute image-hub-db --local --file=./seeds/see...
+19:"db:seed:prod": "wrangler d1 execute image-hub-db --remote --file=./seeds/see...
+20:"db:studio": "drizzle-kit studio"
+21:},
+22:"dependencies": {
+23:"@app/shared": "workspace:*",
+24:"hono": "^4.12.0",
+25:"drizzle-orm": "^0.36.0",
+  +12 more in packages/backend/package.json [see remaining: tail -n +26 ~/.local/share/rtk/tee/1783434759_grep_0_packages_backend_package_json.log]
