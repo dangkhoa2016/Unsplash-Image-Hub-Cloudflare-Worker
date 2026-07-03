@@ -1,0 +1,83 @@
+{
+  "app": {
+    "title": "Trung tâm Unsplash",
+    "logout": "Đăng xuất",
+    "language": "Ngôn ngữ"
+  },
+  "nav": {
+    "dashboard": "Tổng quan",
+    "images": "Hình ảnh",
+    "settings": "Cấu hình"
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "subtitle": "Dùng tài khoản của bạn để truy cập bảng điều khiển.",
+    "username": "Tên đăng nhập",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "submitting": "Đang đăng nhập…",
+    "errors": {
+      "required": "Vui lòng nhập cả tên đăng nhập và mật khẩu.",
+      "invalid": "Tên đăng nhập hoặc mật khẩu không đúng."
+    }
+  },
+  "dashboard": {
+    "title": "Tổng quan",
+    "welcome": "Chào {name}.",
+    "role": "Vai trò của bạn: {role}",
+    "totals": {
+      "images": "Hình ảnh",
+      "admins": "Quản trị viên",
+      "refresh_tokens": "Refresh token đang hoạt động"
+    }
+  },
+  "images": {
+    "title": "Hình ảnh",
+    "search": "Tìm theo tên, tác giả, tag…",
+    "license": "Bản quyền",
+    "all_licenses": "Tất cả bản quyền",
+    "columns": {
+      "filename": "Tên tệp",
+      "resolution": "Độ phân giải",
+      "size": "Dung lượng",
+      "license": "Bản quyền",
+      "photographer": "Tác giả",
+      "updated": "Cập nhật"
+    },
+    "empty": "Chưa có hình ảnh nào.",
+    "export": {
+      "title": "Xuất danh sách URL",
+      "description": "Tải về danh sách URL nguồn để dùng với aria2c hoặc rclone.",
+      "format": "Định dạng",
+      "download": "Tải về"
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Sau",
+      "of": "Trang {page} / {total}"
+    }
+  },
+  "settings": {
+    "title": "Cấu hình",
+    "key": "Khoá",
+    "value": "Giá trị",
+    "description": "Mô tả",
+    "updated_at": "Cập nhật lúc",
+    "save": "Lưu thay đổi",
+    "saved": "Đã lưu.",
+    "invalid_json": "Giá trị phải là JSON hợp lệ.",
+    "admin_required": "Cần quyền quản trị.",
+    "reload": "Tải lại"
+  },
+  "common": {
+    "loading": "Đang tải…",
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "delete": "Xoá",
+    "edit": "Sửa",
+    "yes": "Có",
+    "no": "Không",
+    "error": "Đã xảy ra lỗi.",
+    "retry": "Thử lại"
+  }
+}

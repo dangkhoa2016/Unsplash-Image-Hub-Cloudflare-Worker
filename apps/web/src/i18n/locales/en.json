@@ -1,0 +1,83 @@
+{
+  "app": {
+    "title": "Unsplash Hub",
+    "logout": "Sign out",
+    "language": "Language"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "images": "Images",
+    "settings": "Settings"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Use your account to access the dashboard.",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "required": "Please enter both username and password.",
+      "invalid": "Invalid username or password."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}.",
+    "role": "Your role: {role}",
+    "totals": {
+      "images": "Images",
+      "admins": "Admins",
+      "refresh_tokens": "Active refresh tokens"
+    }
+  },
+  "images": {
+    "title": "Images",
+    "search": "Search filename, photographer, tags…",
+    "license": "License",
+    "all_licenses": "All licenses",
+    "columns": {
+      "filename": "Filename",
+      "resolution": "Resolution",
+      "size": "Size",
+      "license": "License",
+      "photographer": "Photographer",
+      "updated": "Updated"
+    },
+    "empty": "No images yet.",
+    "export": {
+      "title": "Export URL list",
+      "description": "Download a flat file of source URLs you can pipe into aria2c or rclone.",
+      "format": "Format",
+      "download": "Download"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "of": "Page {page} of {total}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "key": "Key",
+    "value": "Value",
+    "description": "Description",
+    "updated_at": "Updated",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "invalid_json": "Value must be valid JSON.",
+    "admin_required": "Admin role required.",
+    "reload": "Reload"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "yes": "Yes",
+    "no": "No",
+    "error": "Something went wrong.",
+    "retry": "Retry"
+  }
+}
