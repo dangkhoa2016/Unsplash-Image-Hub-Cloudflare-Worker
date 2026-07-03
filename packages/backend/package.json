@@ -1,0 +1,38 @@
+{
+  "name": "@image-hub/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "admin:create:prod": "tsx scripts/create-admin.ts --remote",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply image-hub-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply image-hub-db --remote",
+    "db:seed:local": "wrangler d1 execute image-hub-db --local --file=./seeds/seed.sql",
+    "db:seed:prod": "wrangler d1 execute image-hub-db --remote --file=./seeds/seed.sql",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "hono": "^4.12.0",
+    "drizzle-orm": "^0.36.0",
+    "hash-wasm": "^4.12.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260703.1",
+    "@hono/zod-validator": "^0.4.0",
+    "drizzle-kit": "^0.28.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^4.107.0"
+  }
+}
