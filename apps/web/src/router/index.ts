@@ -22,6 +22,17 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/Settings.vue'),
     meta: { admin: true },
   },
+  {
+    path: '/bulk-download',
+    name: 'bulk-download',
+    component: () => import('@/pages/BulkDownload.vue'),
+  },
+  {
+    path: '/users',
+    name: 'users',
+    component: () => import('@/pages/Users.vue'),
+    meta: { admin: true },
+  },
   { path: '/:pathMatch(.*)*', redirect: { name: 'dashboard' } },
 ];
 

@@ -27,7 +27,11 @@ const onLogout = async () => {
             v-for="item in [
               { to: { name: 'dashboard' }, key: 'nav.dashboard' },
               { to: { name: 'images' }, key: 'nav.images' },
-              ...(auth.isAdmin ? [{ to: { name: 'settings' }, key: 'nav.settings' }] : []),
+              { to: { name: 'bulk-download' }, key: 'nav.bulk_download' },
+              ...(auth.isAdmin ? [
+                { to: { name: 'users' }, key: 'nav.users' },
+                { to: { name: 'settings' }, key: 'nav.settings' },
+              ] : []),
             ]"
             :key="item.key"
             :to="item.to"

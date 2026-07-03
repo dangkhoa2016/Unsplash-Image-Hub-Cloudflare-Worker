@@ -55,6 +55,8 @@ export interface UserPublic {
   email: string;
   username: string;
   role: 'admin' | 'user' | 'viewer';
+  createdAt: number;
+  updatedAt: number;
 }
 
 export interface ImageListItem {
@@ -139,7 +141,6 @@ async function request<T = unknown>(path: string, opts: RequestOpts = {}): Promi
 
 async function tryRefresh(): Promise<boolean> {
   const refresh = getRefresh();
-  if (!refresh) return false;
   try {
     const res = await raw(`${API_PREFIX}/auth/refresh`, {
       method: 'POST',
@@ -199,5 +200,21 @@ export const api = {
       }>(`${API_PREFIX}/settings`, { query: admin ? { admin: 'true' } : undefined }),
     update: (body: Record<string, unknown>) =>
       request<any>(`${API_PREFIX}/settings`, { method: 'PATCH', json: body }),
+  },
+
+  users: {
+    list: () => request<UserPublic[]>(`${API_PREFIX}/users`),
+    get: (id: string) => request<UserPublic>(`${API_PREFIX}/users/${id}`),
+    create: (input: { email: string; username: string; password: string; role: string }) =>
+      request<UserPublic>(`${API_PREFIX}/users`, { method: 'POST', json: input }),
+    update: (id: string, input: { email?: string; username?: string; role?: string }) =>
+      request<UserPublic>(`${API_PREFIX}/users/${id}`, { method: 'PATCH', json: input }),
+    remove: (id: string) =>
+      request<{ deleted: boolean }>(`${API_PREFIX}/users/${id}`, { method: 'DELETE' }),
+  },
+
+  export: {
+    download: (query: Record<string, string | number | boolean | undefined>) =>
+      request<string>(`${API_PREFIX}/export`, { query }),
   },
 };

@@ -7,6 +7,8 @@
   "nav": {
     "dashboard": "Tổng quan",
     "images": "Hình ảnh",
+    "bulk_download": "Tải hàng loạt",
+    "users": "Người dùng",
     "settings": "Cấu hình"
   },
   "login": {
@@ -71,6 +73,52 @@
     "invalid_json": "Giá trị phải là JSON hợp lệ.",
     "admin_required": "Cần quyền quản trị.",
     "reload": "Tải lại"
+  },
+  "export": {
+    "title": "Xuất danh sách URL",
+    "description": "Tải về danh sách URL nguồn để dùng với aria2c hoặc rclone.",
+    "format": "Định dạng",
+    "formats": {
+      "txt": "Văn bản (mỗi URL một dòng)",
+      "csv": "CSV (id, filename, url, meta)",
+      "json": "JSON (đầy đủ metadata)",
+      "aria2": "Tệp đầu vào cho aria2c"
+    },
+    "limit": "Số bản ghi tối đa",
+    "filters": "Bộ lọc",
+    "license": "Bản quyền",
+    "all_licenses": "Tất cả bản quyền",
+    "status": "Trạng thái",
+    "all_statuses": "Tất cả trạng thái",
+    "download": "Tải về",
+    "hint": "Dùng với: aria2c -i images-export.{format}",
+    "downloading": "Đang chuẩn bị tải\u2026",
+    "error": "Xuất thất bại."
+  },
+  "users": {
+    "title": "Người dùng",
+    "new_user": "Người dùng mới",
+    "edit_user": "Sửa người dùng",
+    "email": "Email",
+    "username": "Tên đăng nhập",
+    "role": "Vai trò",
+    "roles": {
+      "admin": "Quản trị",
+      "user": "Người dùng",
+      "viewer": "Xem"
+    },
+    "created_at": "Ngày tạo",
+    "updated_at": "Cập nhật lúc",
+    "create": "Tạo",
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "delete": "Xoá người dùng",
+    "delete_confirm": "Bạn có chắc muốn xoá người dùng \"{name}\"?",
+    "deleted": "Đã xoá người dùng.",
+    "saved": "Đã lưu.",
+    "created": "Đã tạo.",
+    "empty": "Chưa có người dùng nào.",
+    "no_matches": "Không tìm thấy người dùng nào."
   },
   "common": {
     "loading": "Đang tải…",

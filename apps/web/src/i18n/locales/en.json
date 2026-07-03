@@ -7,6 +7,8 @@
   "nav": {
     "dashboard": "Dashboard",
     "images": "Images",
+    "bulk_download": "Bulk Download",
+    "users": "Users",
     "settings": "Settings"
   },
   "login": {
@@ -71,6 +73,52 @@
     "invalid_json": "Value must be valid JSON.",
     "admin_required": "Admin role required.",
     "reload": "Reload"
+  },
+  "export": {
+    "title": "Export URL list",
+    "description": "Download a flat file of source URLs you can pipe into aria2c or rclone.",
+    "format": "Format",
+    "formats": {
+      "txt": "Plain text (one URL per line)",
+      "csv": "CSV (id, filename, url, meta)",
+      "json": "JSON (full metadata)",
+      "aria2": "aria2c input file"
+    },
+    "limit": "Max records",
+    "filters": "Filters",
+    "license": "License",
+    "all_licenses": "All licenses",
+    "status": "Status",
+    "all_statuses": "All statuses",
+    "download": "Download",
+    "hint": "Use with: aria2c -i images-export.{format}",
+    "downloading": "Preparing download\u2026",
+    "error": "Export failed."
+  },
+  "users": {
+    "title": "Users",
+    "new_user": "New user",
+    "edit_user": "Edit user",
+    "email": "Email",
+    "username": "Username",
+    "role": "Role",
+    "roles": {
+      "admin": "Admin",
+      "user": "User",
+      "viewer": "Viewer"
+    },
+    "created_at": "Created",
+    "updated_at": "Updated",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete user",
+    "delete_confirm": "Are you sure you want to delete user \"{name}\"?",
+    "deleted": "User deleted.",
+    "saved": "User saved.",
+    "created": "User created.",
+    "empty": "No users yet.",
+    "no_matches": "No users match your search."
   },
   "common": {
     "loading": "Loading…",
