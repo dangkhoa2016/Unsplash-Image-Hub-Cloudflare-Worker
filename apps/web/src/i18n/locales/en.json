@@ -33,17 +33,10 @@
   },
   "images": {
     "title": "Images",
+    "count": "{n} images",
     "search": "Search filename, photographer, tags…",
     "license": "License",
     "all_licenses": "All licenses",
-    "columns": {
-      "filename": "Filename",
-      "resolution": "Resolution",
-      "size": "Size",
-      "license": "License",
-      "photographer": "Photographer",
-      "updated": "Updated"
-    },
     "empty": "No images yet.",
     "export": {
       "title": "Export URL list",
@@ -55,6 +48,14 @@
       "previous": "Previous",
       "next": "Next",
       "of": "Page {page} of {total}"
+    },
+    "detail": {
+      "resolution": "Resolution",
+      "size": "Size",
+      "license": "License",
+      "photographer": "Photographer",
+      "mime_type": "MIME type",
+      "open_source": "Open source URL"
     }
   },
   "settings": {
@@ -78,6 +79,7 @@
     "yes": "Yes",
     "no": "No",
     "error": "Something went wrong.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "back": "Back"
   }
 }

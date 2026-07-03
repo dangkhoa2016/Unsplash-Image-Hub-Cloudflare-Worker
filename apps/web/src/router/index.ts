@@ -1,7 +1,3 @@
-/**
- * Router config. Routes are lazy so the login bundle stays small.
- * Guard: every route except /login requires an authenticated user.
- */
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 
@@ -15,6 +11,11 @@ const routes: RouteRecordRaw[] = [
   { path: '/', redirect: { name: 'dashboard' } },
   { path: '/dashboard', name: 'dashboard', component: () => import('@/pages/Dashboard.vue') },
   { path: '/images', name: 'images', component: () => import('@/pages/Images.vue') },
+  {
+    path: '/images/:id',
+    name: 'image-detail',
+    component: () => import('@/pages/ImageDetail.vue'),
+  },
   {
     path: '/settings',
     name: 'settings',

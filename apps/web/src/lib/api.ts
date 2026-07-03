@@ -148,8 +148,11 @@ export const api = {
       request<{ items: any[] }>(`${API_PREFIX}/settings`, {
         query: admin ? { admin: 'true' } : undefined,
       }),
-    update: (body: Record<string, unknown>) =>
-      request<any>(`${API_PREFIX}/settings`, { method: 'PATCH', json: body }),
+    update: (keyOrBody: string | Record<string, unknown>, value?: unknown) =>
+      request<any>(`${API_PREFIX}/settings`, {
+        method: 'PATCH',
+        json: typeof keyOrBody === 'string' ? { [keyOrBody]: value } : keyOrBody,
+      }),
   },
 };
 

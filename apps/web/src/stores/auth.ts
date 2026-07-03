@@ -1,18 +1,11 @@
-/**
- * Auth store. Stores user info; tokens live in localStorage (see lib/api.ts).
- *
- * Lifecycle:
- *   - On app boot we call `restore()` which attempts a silent refresh.
- *   - Login then `fetchUser()` so we can show the role.
- *   - Logout also revokes the refresh token server-side.
- */
 import { defineStore } from 'pinia';
-import { api, clearTokens } from '@/lib/api';
+import { api, setTokens, clearTokens } from '@/lib/api';
 
 interface User {
-  id: number;
+  id: string;
+  email: string;
   username: string;
-  role: 'admin' | 'user';
+  role: 'admin' | 'user' | 'viewer';
 }
 
 export const useAuthStore = defineStore('auth', {
@@ -27,8 +20,7 @@ export const useAuthStore = defineStore('auth', {
   actions: {
     async login(username: string, password: string) {
       const pair = await api.auth.login(username, password);
-      localStorage.setItem('cf-worker:access', pair.access_token);
-      localStorage.setItem('cf-worker:refresh', pair.refresh_token);
+      setTokens(pair.accessToken, pair.refreshToken);
       await this.fetchUser();
     },
     async fetchUser() {
@@ -45,7 +37,7 @@ export const useAuthStore = defineStore('auth', {
     },
     async logout() {
       try {
-        await api.auth.logout(true);
+        await api.auth.logout();
       } catch {
         /* ignore */
       }

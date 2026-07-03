@@ -10,6 +10,7 @@
       "@app/shared": ["../../packages/shared/src/index.ts"]
     },
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "allowImportingTsExtensions": false
   },
   "include": ["src/**/*", "src/**/*.vue"],

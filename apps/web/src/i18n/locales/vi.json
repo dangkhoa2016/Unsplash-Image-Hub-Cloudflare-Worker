@@ -33,17 +33,10 @@
   },
   "images": {
     "title": "Hình ảnh",
+    "count": "{n} hình ảnh",
     "search": "Tìm theo tên, tác giả, tag…",
     "license": "Bản quyền",
     "all_licenses": "Tất cả bản quyền",
-    "columns": {
-      "filename": "Tên tệp",
-      "resolution": "Độ phân giải",
-      "size": "Dung lượng",
-      "license": "Bản quyền",
-      "photographer": "Tác giả",
-      "updated": "Cập nhật"
-    },
     "empty": "Chưa có hình ảnh nào.",
     "export": {
       "title": "Xuất danh sách URL",
@@ -55,6 +48,14 @@
       "previous": "Trước",
       "next": "Sau",
       "of": "Trang {page} / {total}"
+    },
+    "detail": {
+      "resolution": "Độ phân giải",
+      "size": "Dung lượng",
+      "license": "Bản quyền",
+      "photographer": "Tác giả",
+      "mime_type": "Định dạng",
+      "open_source": "Mở URL nguồn"
     }
   },
   "settings": {
@@ -78,6 +79,7 @@
     "yes": "Có",
     "no": "Không",
     "error": "Đã xảy ra lỗi.",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "back": "Quay lại"
   }
 }
