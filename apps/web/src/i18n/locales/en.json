@@ -81,6 +81,8 @@
     "no": "No",
     "error": "Something went wrong.",
     "retry": "Retry",
-    "back": "Back"
+    "back": "Back",
+    "no_data": "No data available.",
+    "close": "Close"
   }
 }

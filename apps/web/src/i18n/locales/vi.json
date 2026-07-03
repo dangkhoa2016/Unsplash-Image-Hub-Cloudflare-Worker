@@ -81,6 +81,8 @@
     "no": "Không",
     "error": "Đã xảy ra lỗi.",
     "retry": "Thử lại",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "no_data": "Không có dữ liệu.",
+    "close": "Đóng"
   }
 }
