@@ -1,37 +1,40 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppShell from '@/components/AppShell.vue';
+import AppSpinner from '@/components/AppSpinner.vue';
+import EmptyState from '@/components/EmptyState.vue';
 import { api } from '@/lib/api';
+import { useToastStore } from '@/stores/toast';
+import { useAsyncData } from '@/composables/useAsyncData';
 
 const { t } = useI18n();
+const toast = useToastStore();
 
-const items = ref<
-  Array<{
-    key: string;
-    value: string;
-    type: 'string' | 'number' | 'boolean' | 'json';
-    description: string | null;
-    isPublic: boolean;
-    updatedBy: string | null;
-    updatedAt: number;
-  }>
->([]);
-const editing = reactive<Record<string, string>>({}); // key -> raw JSON string
+interface SettingItem {
+  key: string;
+  value: string;
+  type: 'string' | 'number' | 'boolean' | 'json';
+  description: string | null;
+  isPublic: boolean;
+  updatedBy: string | null;
+  updatedAt: number;
+}
+
+const { data: items, loading, error: loadErr, execute: load } = useAsyncData(async () => {
+  const r = await api.settings.list();
+  return r.items as SettingItem[];
+});
+
+const editing = reactive<Record<string, string>>({});
 const saving = reactive<Record<string, boolean>>({});
-const savedKeys = reactive<Set<string>>(new Set());
-const err = ref<string | null>(null);
 
-const load = async () => {
-  err.value = null;
-  try {
-    const r = await api.settings.list();
-    items.value = r.items;
-    for (const it of r.items) {
+const initEditing = () => {
+  if (!items.value) return;
+  for (const it of items.value) {
+    if (!(it.key in editing)) {
       editing[it.key] = JSON.stringify(it.value, null, 2);
     }
-  } catch (e: any) {
-    err.value = e?.message ?? t('common.error');
   }
 };
 
@@ -46,18 +49,17 @@ const isValid = (k: string) => {
 
 const save = async (key: string) => {
   if (!isValid(key)) {
-    err.value = t('settings.invalid_json');
+    toast.error(t('settings.invalid_json'));
     return;
   }
-  err.value = null;
   saving[key] = true;
   try {
     await api.settings.update({ [key]: JSON.parse(editing[key]) });
-    savedKeys.add(key);
-    setTimeout(() => savedKeys.delete(key), 1500);
+    toast.success(t('settings.saved'));
     await load();
+    initEditing();
   } catch (e: any) {
-    err.value = e?.message ?? t('common.error');
+    toast.error(e?.message ?? t('common.error'));
   } finally {
     saving[key] = false;
   }
@@ -65,7 +67,10 @@ const save = async (key: string) => {
 
 const formatTime = (ms: number) => new Date(ms).toLocaleString();
 
-onMounted(load);
+onMounted(async () => {
+  await load();
+  initEditing();
+});
 </script>
 
 <template>
@@ -80,14 +85,31 @@ onMounted(load);
       </button>
     </div>
 
-    <div
-      v-if="err"
-      class="mt-4 p-3 rounded-md bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-200"
-    >
-      {{ err }}
+    <div v-if="loading" class="mt-12 flex justify-center">
+      <AppSpinner size="lg" :label="t('common.loading')" class="text-brand-500" />
     </div>
 
-    <div class="mt-6 space-y-4">
+    <EmptyState
+      v-else-if="loadErr"
+      :title="t('common.error')"
+      :description="loadErr"
+    >
+      <template #action>
+        <button
+          type="button"
+          class="text-sm px-3 py-1.5 rounded-md bg-brand-600 text-white hover:bg-brand-700"
+          @click="load"
+        >
+          {{ t('common.retry') }}
+        </button>
+      </template>
+    </EmptyState>
+
+    <div v-else-if="items && items.length === 0" class="mt-6">
+      <EmptyState :title="t('common.no_data')" />
+    </div>
+
+    <div v-else-if="items" class="mt-6 space-y-4">
       <article
         v-for="it in items"
         :key="it.key"
@@ -123,12 +145,10 @@ onMounted(load);
             class="text-sm px-3 py-1.5 rounded-md bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50"
             @click="save(it.key)"
           >
+            <AppSpinner v-if="saving[it.key]" size="sm" class="inline-block mr-1.5 -mt-0.5" />
             {{ saving[it.key] ? t('common.loading') : t('settings.save') }}
           </button>
-          <span v-if="savedKeys.has(it.key)" class="text-sm text-emerald-600 dark:text-emerald-400">
-            ✓ {{ t('settings.saved') }}
-          </span>
-          <span v-else-if="!isValid(it.key)" class="text-sm text-red-600 dark:text-red-400">
+          <span v-if="!isValid(it.key)" class="text-sm text-red-600 dark:text-red-400">
             {{ t('settings.invalid_json') }}
           </span>
         </div>

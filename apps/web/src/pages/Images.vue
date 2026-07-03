@@ -2,6 +2,7 @@
 import { computed, reactive, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppShell from '@/components/AppShell.vue';
+import EmptyState from '@/components/EmptyState.vue';
 import FilterBar from '@/components/FilterBar.vue';
 import ImageCard from '@/components/ImageCard.vue';
 import AppPagination from '@/components/AppPagination.vue';
@@ -77,9 +78,11 @@ watch([() => filters.q, () => filters.license], () => {
       </div>
     </div>
 
-    <div v-else-if="!data?.items?.length" class="mt-6 text-center py-12 text-slate-500">
-      {{ t('images.empty') }}
-    </div>
+    <EmptyState
+      v-else-if="!data?.items?.length"
+      :title="t('images.empty')"
+      :description="filters.q || filters.license ? t('images.no_matches') : undefined"
+    />
 
     <div v-else class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
       <ImageCard v-for="img in data!.items" :key="img.id" :image="img" />

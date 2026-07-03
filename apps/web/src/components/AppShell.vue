@@ -7,6 +7,7 @@ import LangSwitcher from './LangSwitcher.vue';
 const { t } = useI18n();
 const auth = useAuthStore();
 const router = useRouter();
+const mode = import.meta.env.MODE;
 
 const onLogout = async () => {
   await auth.logout();
@@ -62,9 +63,7 @@ const onLogout = async () => {
     >
       <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
         <span>v0.1.0 · Cloudflare Worker + Vue 3 + Tailwind v4</span>
-        <span
-          >env: <code class="font-mono">{{ import.meta.env.MODE }}</code></span
-        >
+        <span>env: <code class="font-mono">{{ mode }}</code></span>
       </div>
     </footer>
   </div>

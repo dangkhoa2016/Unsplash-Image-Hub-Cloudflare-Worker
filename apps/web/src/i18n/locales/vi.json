@@ -38,6 +38,7 @@
     "license": "Bản quyền",
     "all_licenses": "Tất cả bản quyền",
     "empty": "Chưa có hình ảnh nào.",
+    "no_matches": "Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc.",
     "export": {
       "title": "Xuất danh sách URL",
       "description": "Tải về danh sách URL nguồn để dùng với aria2c hoặc rclone.",

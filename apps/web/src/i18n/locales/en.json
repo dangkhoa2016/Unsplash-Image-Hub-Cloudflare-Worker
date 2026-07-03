@@ -38,6 +38,7 @@
     "license": "License",
     "all_licenses": "All licenses",
     "empty": "No images yet.",
+    "no_matches": "Try adjusting your search or filters.",
     "export": {
       "title": "Export URL list",
       "description": "Download a flat file of source URLs you can pipe into aria2c or rclone.",
