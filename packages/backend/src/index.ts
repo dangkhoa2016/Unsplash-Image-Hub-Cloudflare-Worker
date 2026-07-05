@@ -2,10 +2,12 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import type { AppContext } from './types';
+import type { Env } from './env';
 import { requestId } from './middleware/request-id';
 import { errorHandler } from './middleware/error-handler';
 import { success, error } from './lib/response';
 import api from './api';
+import { cronHandler } from './cron';
 
 const app = new Hono<AppContext>();
 
@@ -32,4 +34,7 @@ app.onError(errorHandler);
 
 export default {
   fetch: app.fetch,
+  async scheduled(event: ScheduledEvent, env: Env) {
+    await cronHandler(event, env as unknown as Record<string, unknown>);
+  },
 };

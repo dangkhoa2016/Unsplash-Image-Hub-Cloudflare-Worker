@@ -1,4 +1,4 @@
-import { eq, gte } from 'drizzle-orm';
+import { eq, lt } from 'drizzle-orm';
 import type { DB } from '../db/client';
 import { exportLogs } from '../db/schema';
 
@@ -24,6 +24,6 @@ export class ExportLogRepository {
   }
 
   async deleteOlderThan(timestamp: number) {
-    return this.db.delete(exportLogs).where(gte(exportLogs.createdAt, timestamp)).run();
+    return this.db.delete(exportLogs).where(lt(exportLogs.createdAt, timestamp)).run();
   }
 }
