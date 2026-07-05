@@ -71,6 +71,7 @@
     "save": "Save changes",
     "saved": "Saved.",
     "invalid_json": "Value must be valid JSON.",
+    "invalid_number": "Value must be a valid number.",
     "admin_required": "Admin role required.",
     "reload": "Reload"
   },

@@ -71,6 +71,7 @@
     "save": "Lưu thay đổi",
     "saved": "Đã lưu.",
     "invalid_json": "Giá trị phải là JSON hợp lệ.",
+    "invalid_number": "Giá trị phải là số hợp lệ.",
     "admin_required": "Cần quyền quản trị.",
     "reload": "Tải lại"
   },

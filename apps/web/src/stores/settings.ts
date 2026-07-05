@@ -32,7 +32,6 @@ export const useSettingsStore = defineStore('settings', {
         this.items = r.items as SettingItem[];
       } catch (e: any) {
         this.error = e?.message ?? 'Failed to load settings';
-        throw e;
       } finally {
         this.loading = false;
       }
