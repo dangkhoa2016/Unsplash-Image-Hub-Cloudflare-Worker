@@ -193,6 +193,27 @@ describe('ImageService', () => {
       expect(__mockUpdate).not.toHaveBeenCalled();
     });
 
+    it('should skip update when no fields change', async () => {
+      __mockFindById.mockResolvedValue(mockImageRow);
+
+      const result = await service.update('img_1', {});
+
+      expect(result).not.toBeNull();
+      expect(__mockUpdate).not.toHaveBeenCalled();
+    });
+
+    it('should handle null field values', async () => {
+      __mockFindById.mockResolvedValue(mockImageRow);
+      __mockFindById.mockResolvedValueOnce(mockImageRow);
+      __mockFindById.mockResolvedValueOnce({ ...mockImageRow, title: null });
+      __mockGetTags.mockResolvedValue([]);
+
+      const result = await service.update('img_1', { title: null });
+
+      expect(result).not.toBeNull();
+      expect(__mockUpdate).toHaveBeenCalledWith('img_1', { title: null });
+    });
+
     it('should set tags when provided', async () => {
       __mockFindById.mockResolvedValue(mockImageRow);
       __mockFindById.mockResolvedValueOnce(mockImageRow);

@@ -65,4 +65,16 @@ describe('cronHandler', () => {
       expect.objectContaining({ status: 'failed' })
     );
   });
+
+  it('should handle non-Error thrown values', async () => {
+    mockCreate.mockRejectedValue('string error message');
+    const event = { cron: '0 * * * *', type: 'scheduled' } as ScheduledEvent;
+
+    await cronHandler(event, {});
+
+    expect(mockUpdate).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ status: 'failed', message: 'string error message' })
+    );
+  });
 });

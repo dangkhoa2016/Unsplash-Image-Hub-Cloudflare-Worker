@@ -118,6 +118,21 @@ describe('UserService', () => {
       expect(result).toBeNull();
       expect(__mockCreate).not.toHaveBeenCalled();
     });
+
+    it('should use default role when not specified', async () => {
+      __mockFindByEmail.mockResolvedValue(null);
+      __mockCreate.mockResolvedValue(mockUserRow);
+
+      await service.create({
+        email: 'new@example.com',
+        username: 'newuser',
+        password: 'password123',
+      });
+
+      expect(__mockCreate).toHaveBeenCalledWith(
+        expect.objectContaining({ role: 'viewer' })
+      );
+    });
   });
 
   describe('update', () => {
@@ -142,6 +157,32 @@ describe('UserService', () => {
       const result = await service.update('user_1', {});
       expect(result).not.toBeNull();
       expect(__mockUpdate).not.toHaveBeenCalled();
+    });
+
+    it('should update all fields when provided', async () => {
+      __mockFindById.mockResolvedValue(mockUserRow);
+      __mockUpdate.mockResolvedValue({
+        ...mockUserRow,
+        email: 'new@test.com',
+        username: 'newuser',
+        role: 'viewer',
+        isActive: 0,
+      });
+
+      const result = await service.update('user_1', {
+        email: 'new@test.com',
+        username: 'newuser',
+        role: 'viewer',
+        isActive: false,
+      });
+
+      expect(result).not.toBeNull();
+      expect(__mockUpdate).toHaveBeenCalledWith('user_1', {
+        email: 'new@test.com',
+        username: 'newuser',
+        role: 'viewer',
+        isActive: false,
+      });
     });
   });
 
