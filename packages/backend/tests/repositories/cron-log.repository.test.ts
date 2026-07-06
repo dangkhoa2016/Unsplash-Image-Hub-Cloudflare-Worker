@@ -34,7 +34,13 @@ describe('CronLogRepository', () => {
 
   describe('create', () => {
     it('should insert a cron log entry', async () => {
-      const entry = { id: 'log_1', jobName: 'cleanup', status: 'success' as const, startedAt: 1000, message: 'Running...' };
+      const entry = {
+        id: 'log_1',
+        jobName: 'cleanup',
+        status: 'success' as const,
+        startedAt: 1000,
+        message: 'Running...',
+      };
       mockDb._get.mockResolvedValue(entry);
 
       const result = await repo.create(entry);
@@ -62,7 +68,12 @@ describe('CronLogRepository', () => {
 
   describe('getLastRun', () => {
     it('should get the last successful run', async () => {
-      const entry = { id: 'log_1', jobName: 'cleanup', status: 'success' as const, startedAt: 1000 };
+      const entry = {
+        id: 'log_1',
+        jobName: 'cleanup',
+        status: 'success' as const,
+        startedAt: 1000,
+      };
       mockDb._get.mockResolvedValue(entry);
 
       const result = await repo.getLastRun('cleanup');

@@ -37,7 +37,11 @@ describe('cronHandler', () => {
     await cronHandler(event, {});
 
     expect(mockCreate).toHaveBeenCalledWith(
-      expect.objectContaining({ jobName: 'cleanup-tokens', status: 'success', message: 'Running...' })
+      expect.objectContaining({
+        jobName: 'cleanup-tokens',
+        status: 'success',
+        message: 'Running...',
+      })
     );
     expect(mockUpdate).toHaveBeenCalledWith(
       expect.any(String),

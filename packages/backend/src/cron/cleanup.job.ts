@@ -7,12 +7,7 @@ export async function cleanupExpiredTokens(_env: Record<string, unknown>, db: an
 
   const deletedTokens = await db
     .delete(refreshTokens)
-    .where(
-      and(
-        isNotNull(refreshTokens.revokedAt),
-        lt(refreshTokens.revokedAt, thirtyDaysAgo)
-      )
-    )
+    .where(and(isNotNull(refreshTokens.revokedAt), lt(refreshTokens.revokedAt, thirtyDaysAgo)))
     .run();
 
   const deletedLogs = await db

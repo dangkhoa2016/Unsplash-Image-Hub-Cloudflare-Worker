@@ -8,11 +8,7 @@ import { zodHook } from '../../lib/validation';
 import { buildPaginatedResponse } from '../../lib/pagination';
 import { requireAuth } from '../../middleware/auth.middleware';
 import { requireRole } from '../../middleware/authorization';
-import {
-  ImageCreateInputV1,
-  ImageUpdateInputV1,
-  ImageListQueryV1,
-} from '@app/shared';
+import { ImageCreateInputV1, ImageUpdateInputV1, ImageListQueryV1 } from '@app/shared';
 
 const imagesRouter = new Hono<AppContext>();
 
@@ -80,21 +76,16 @@ imagesRouter.patch(
   }
 );
 
-imagesRouter.delete(
-  '/:id',
-  requireAuth,
-  requireRole('admin'),
-  async (c) => {
-    const db = createDb(c.env.DB);
-    const service = new ImageService(db);
+imagesRouter.delete('/:id', requireAuth, requireRole('admin'), async (c) => {
+  const db = createDb(c.env.DB);
+  const service = new ImageService(db);
 
-    const deleted = await service.delete(c.req.param('id'));
-    if (!deleted) {
-      return error(c, 'Image not found', 404);
-    }
-
-    return success(c, { deleted: true }, 'Image deleted');
+  const deleted = await service.delete(c.req.param('id'));
+  if (!deleted) {
+    return error(c, 'Image not found', 404);
   }
-);
+
+  return success(c, { deleted: true }, 'Image deleted');
+});
 
 export default imagesRouter;

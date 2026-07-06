@@ -22,10 +22,7 @@ export class ImageRepository {
 
     if (options.q) {
       conditions.push(
-        or(
-          like(images.filename, `%${options.q}%`),
-          like(images.title, `%${options.q}%`),
-        )!
+        or(like(images.filename, `%${options.q}%`), like(images.title, `%${options.q}%`))!
       );
     }
 
@@ -34,7 +31,7 @@ export class ImageRepository {
     }
 
     if (options.status && options.status !== 'all') {
-      const status = options.status as typeof IMAGE_STATUS_ENUM[number];
+      const status = options.status as (typeof IMAGE_STATUS_ENUM)[number];
       conditions.push(eq(images.status, status));
     }
 
@@ -56,10 +53,14 @@ export class ImageRepository {
 
     const orderBy = (() => {
       switch (options.sort) {
-        case 'newest': return desc(images.createdAt);
-        case 'oldest': return asc(images.createdAt);
-        case 'largest': return desc(images.sizeBytes);
-        case 'smallest': return asc(images.sizeBytes);
+        case 'newest':
+          return desc(images.createdAt);
+        case 'oldest':
+          return asc(images.createdAt);
+        case 'largest':
+          return desc(images.sizeBytes);
+        case 'smallest':
+          return asc(images.sizeBytes);
       }
     })();
 

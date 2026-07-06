@@ -53,9 +53,7 @@
       "indexes": {
         "cl_job_idx": {
           "name": "cl_job_idx",
-          "columns": [
-            "job_name"
-          ],
+          "columns": ["job_name"],
           "isUnique": false
         }
       },
@@ -114,16 +112,12 @@
       "indexes": {
         "el_user_id_idx": {
           "name": "el_user_id_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         },
         "el_created_idx": {
           "name": "el_created_idx",
-          "columns": [
-            "created_at"
-          ],
+          "columns": ["created_at"],
           "isUnique": false
         }
       },
@@ -132,12 +126,8 @@
           "name": "export_logs_user_id_users_id_fk",
           "tableFrom": "export_logs",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -167,17 +157,12 @@
       "indexes": {
         "img_tag_pk": {
           "name": "img_tag_pk",
-          "columns": [
-            "image_id",
-            "tag_id"
-          ],
+          "columns": ["image_id", "tag_id"],
           "isUnique": true
         },
         "img_tag_tag_idx": {
           "name": "img_tag_tag_idx",
-          "columns": [
-            "tag_id"
-          ],
+          "columns": ["tag_id"],
           "isUnique": false
         }
       },
@@ -186,12 +171,8 @@
           "name": "image_tags_image_id_images_id_fk",
           "tableFrom": "image_tags",
           "tableTo": "images",
-          "columnsFrom": [
-            "image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["image_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -199,12 +180,8 @@
           "name": "image_tags_tag_id_tags_id_fk",
           "tableFrom": "image_tags",
           "tableTo": "tags",
-          "columnsFrom": [
-            "tag_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["tag_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -349,44 +326,32 @@
       "indexes": {
         "images_image_id_unique": {
           "name": "images_image_id_unique",
-          "columns": [
-            "image_id"
-          ],
+          "columns": ["image_id"],
           "isUnique": true
         },
         "img_image_id_idx": {
           "name": "img_image_id_idx",
-          "columns": [
-            "image_id"
-          ],
+          "columns": ["image_id"],
           "isUnique": true
         },
         "img_checksum_idx": {
           "name": "img_checksum_idx",
-          "columns": [
-            "checksum_sha256"
-          ],
+          "columns": ["checksum_sha256"],
           "isUnique": true
         },
         "img_status_idx": {
           "name": "img_status_idx",
-          "columns": [
-            "status"
-          ],
+          "columns": ["status"],
           "isUnique": false
         },
         "img_license_idx": {
           "name": "img_license_idx",
-          "columns": [
-            "license"
-          ],
+          "columns": ["license"],
           "isUnique": false
         },
         "img_created_idx": {
           "name": "img_created_idx",
-          "columns": [
-            "created_at"
-          ],
+          "columns": ["created_at"],
           "isUnique": false
         }
       },
@@ -466,37 +431,27 @@
       "indexes": {
         "refresh_tokens_token_hash_unique": {
           "name": "refresh_tokens_token_hash_unique",
-          "columns": [
-            "token_hash"
-          ],
+          "columns": ["token_hash"],
           "isUnique": true
         },
         "rt_hash_idx": {
           "name": "rt_hash_idx",
-          "columns": [
-            "token_hash"
-          ],
+          "columns": ["token_hash"],
           "isUnique": true
         },
         "rt_family_idx": {
           "name": "rt_family_idx",
-          "columns": [
-            "family_id"
-          ],
+          "columns": ["family_id"],
           "isUnique": false
         },
         "rt_user_id_idx": {
           "name": "rt_user_id_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         },
         "rt_expires_idx": {
           "name": "rt_expires_idx",
-          "columns": [
-            "expires_at"
-          ],
+          "columns": ["expires_at"],
           "isUnique": false
         }
       },
@@ -505,12 +460,8 @@
           "name": "refresh_tokens_user_id_users_id_fk",
           "tableFrom": "refresh_tokens",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -581,12 +532,8 @@
           "name": "settings_updated_by_users_id_fk",
           "tableFrom": "settings",
           "tableTo": "users",
-          "columnsFrom": [
-            "updated_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["updated_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -616,16 +563,12 @@
       "indexes": {
         "tags_name_unique": {
           "name": "tags_name_unique",
-          "columns": [
-            "name"
-          ],
+          "columns": ["name"],
           "isUnique": true
         },
         "tags_name_idx": {
           "name": "tags_name_idx",
-          "columns": [
-            "name"
-          ],
+          "columns": ["name"],
           "isUnique": true
         }
       },
@@ -708,30 +651,22 @@
       "indexes": {
         "users_email_unique": {
           "name": "users_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         },
         "users_username_unique": {
           "name": "users_username_unique",
-          "columns": [
-            "username"
-          ],
+          "columns": ["username"],
           "isUnique": true
         },
         "users_email_idx": {
           "name": "users_email_idx",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": false
         },
         "users_role_idx": {
           "name": "users_role_idx",
-          "columns": [
-            "role"
-          ],
+          "columns": ["role"],
           "isUnique": false
         }
       },

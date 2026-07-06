@@ -8,11 +8,14 @@ import type { ImageLicense } from '@app/shared';
 const { t } = useI18n();
 const toast = useToastStore();
 
-const props = withDefaults(defineProps<{
-  licenses?: ImageLicense[];
-}>(), {
-  licenses: () => ['CC0', 'CC-BY', 'CC-BY-SA', 'CC-BY-NC', 'Royalty-Free', 'Editorial', 'Other'],
-});
+const props = withDefaults(
+  defineProps<{
+    licenses?: ImageLicense[];
+  }>(),
+  {
+    licenses: () => ['CC0', 'CC-BY', 'CC-BY-SA', 'CC-BY-NC', 'Royalty-Free', 'Editorial', 'Other'],
+  }
+);
 
 const emit = defineEmits<{
   close: [];
@@ -51,11 +54,20 @@ async function handleDownload() {
 </script>
 
 <template>
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40" @click.self="emit('close')">
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+    @click.self="emit('close')"
+  >
     <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-lg w-full mx-4 p-6 space-y-5">
       <div class="flex items-center justify-between">
         <h2 class="text-lg font-semibold">{{ t('export.title') }}</h2>
-        <button type="button" class="text-slate-400 hover:text-slate-600 text-xl leading-none" @click="emit('close')">&times;</button>
+        <button
+          type="button"
+          class="text-slate-400 hover:text-slate-600 text-xl leading-none"
+          @click="emit('close')"
+        >
+          &times;
+        </button>
       </div>
 
       <p class="text-sm text-slate-500 dark:text-slate-400">{{ t('export.description') }}</p>
@@ -69,13 +81,17 @@ async function handleDownload() {
               :key="fmt"
               type="button"
               class="px-3 py-2 text-sm rounded-lg border text-left transition-colors"
-              :class="format === fmt
-                ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-700/20 dark:text-brand-100'
-                : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'"
+              :class="
+                format === fmt
+                  ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-700/20 dark:text-brand-100'
+                  : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
+              "
               @click="format = fmt"
             >
               <span class="font-medium">{{ fmt.toUpperCase() }}</span>
-              <span class="block text-xs text-slate-400 mt-0.5">{{ t(`export.formats.${fmt}`) }}</span>
+              <span class="block text-xs text-slate-400 mt-0.5">{{
+                t(`export.formats.${fmt}`)
+              }}</span>
             </button>
           </div>
         </div>
@@ -98,7 +114,13 @@ async function handleDownload() {
 
         <div>
           <label class="block text-sm font-medium mb-1.5">{{ t('export.limit') }}</label>
-          <input v-model.number="limit" type="number" min="1" max="10000" class="input-field text-sm w-32" />
+          <input
+            v-model.number="limit"
+            type="number"
+            min="1"
+            max="10000"
+            class="input-field text-sm w-32"
+          />
         </div>
       </div>
 
@@ -110,12 +132,25 @@ async function handleDownload() {
           @click="handleDownload"
         >
           <svg v-if="downloading" class="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            />
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+            />
           </svg>
           {{ downloading ? t('export.downloading') : t('export.download') }}
         </button>
-        <button type="button" class="btn-secondary" @click="emit('close')">{{ t('common.cancel') }}</button>
+        <button type="button" class="btn-secondary" @click="emit('close')">
+          {{ t('common.cancel') }}
+        </button>
       </div>
     </div>
   </div>

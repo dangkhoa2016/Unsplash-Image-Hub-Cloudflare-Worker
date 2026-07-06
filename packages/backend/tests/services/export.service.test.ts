@@ -33,7 +33,11 @@ import { __mockFindAll as __mockImageFindAll } from '../../src/repositories/imag
 import { __mockCreate as __mockLogCreate } from '../../src/repositories/export-log.repository';
 import { getExportProvider } from '../../src/services/export/registry';
 
-const mockExportResult = { content: 'exported data', mimeType: 'application/json', filename: 'images.json' };
+const mockExportResult = {
+  content: 'exported data',
+  mimeType: 'application/json',
+  filename: 'images.json',
+};
 
 describe('ExportService', () => {
   let service: ExportService;
@@ -74,23 +78,21 @@ describe('ExportService', () => {
 
       await service.exportImages({ format: 'csv', limit: 10 }, 'user_1');
 
-      expect(__mockLogCreate).toHaveBeenCalledWith(
-        expect.objectContaining({ userId: 'user_1' })
-      );
+      expect(__mockLogCreate).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user_1' }));
     });
 
     it('should handle empty image results', async () => {
       (getExportProvider as ReturnType<typeof vi.fn>).mockReturnValue({
-        export: vi.fn().mockReturnValue({ content: '', mimeType: 'text/plain', filename: 'empty.txt' }),
+        export: vi
+          .fn()
+          .mockReturnValue({ content: '', mimeType: 'text/plain', filename: 'empty.txt' }),
       });
       __mockImageFindAll.mockResolvedValue({ items: [], total: 0 });
 
       const result = await service.exportImages({ format: 'txt', limit: 10 });
 
       expect(result).not.toBeNull();
-      expect(__mockLogCreate).toHaveBeenCalledWith(
-        expect.objectContaining({ imageCount: 0 })
-      );
+      expect(__mockLogCreate).toHaveBeenCalledWith(expect.objectContaining({ imageCount: 0 }));
     });
   });
 });

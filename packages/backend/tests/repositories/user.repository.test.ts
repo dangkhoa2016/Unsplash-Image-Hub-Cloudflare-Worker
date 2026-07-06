@@ -7,7 +7,9 @@ function createMockDb() {
   const all = vi.fn();
   return {
     insert: vi.fn(() => ({ values: vi.fn(() => ({ returning: vi.fn(() => ({ get })) })) })),
-    update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(() => ({ returning: vi.fn(() => ({ get })) })) })) })),
+    update: vi.fn(() => ({
+      set: vi.fn(() => ({ where: vi.fn(() => ({ returning: vi.fn(() => ({ get })) })) })),
+    })),
     delete: vi.fn(() => ({ where: vi.fn(() => ({ run })) })),
     select: vi.fn(() => ({
       from: vi.fn(() => ({

@@ -38,8 +38,11 @@ const messages = {
     },
     app: { title: 'App', logout: 'Sign out', language: 'Language' },
     nav: {
-      dashboard: 'Dashboard', images: 'Images',
-      bulk_download: 'Bulk Download', users: 'Users', settings: 'Settings',
+      dashboard: 'Dashboard',
+      images: 'Images',
+      bulk_download: 'Bulk Download',
+      users: 'Users',
+      settings: 'Settings',
     },
     login: { password: 'Password' },
   },
@@ -51,7 +54,14 @@ const mockUsers = [
 ];
 
 const { mockUseAsyncData, mockCreateUser, mockUpdateUser, mockRemoveUser } = vi.hoisted(() => ({
-  mockUseAsyncData: vi.fn<(...args: any[]) => { data: Ref<any>; loading: Ref<boolean>; error: Ref<string | null>; execute: (...args: any[]) => any }>(() => ({
+  mockUseAsyncData: vi.fn<
+    (...args: any[]) => {
+      data: Ref<any>;
+      loading: Ref<boolean>;
+      error: Ref<string | null>;
+      execute: (...args: any[]) => any;
+    }
+  >(() => ({
     data: ref(null),
     loading: ref(true),
     error: ref(null),
@@ -248,7 +258,10 @@ describe('Users', () => {
     });
 
     const wrapper = factory();
-    await wrapper.findAll('button').find((b) => b.text() === 'Edit')!.trigger('click');
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Edit')!
+      .trigger('click');
     await wrapper.find('form').trigger('submit.prevent');
 
     expect(mockUpdateUser).toHaveBeenCalledWith('1', {
@@ -268,7 +281,10 @@ describe('Users', () => {
     });
 
     const wrapper = factory();
-    await wrapper.findAll('button').find((b) => b.text() === 'Delete')!.trigger('click');
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Delete')!
+      .trigger('click');
     expect(wrapper.text()).toContain('Are you sure you want to delete user "admin"?');
   });
 
@@ -283,7 +299,10 @@ describe('Users', () => {
     mockRemoveUser.mockResolvedValue(undefined);
 
     const wrapper = factory();
-    await wrapper.findAll('button').find((b) => b.text() === 'Delete')!.trigger('click');
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Delete')!
+      .trigger('click');
 
     const deleteButtonsAfter = wrapper.findAll('button').filter((b) => b.text() === 'Delete');
     expect(deleteButtonsAfter.length).toBeGreaterThan(1);
@@ -304,7 +323,10 @@ describe('Users', () => {
     mockRemoveUser.mockRejectedValue(new Error('Delete failed'));
 
     const wrapper = factory();
-    await wrapper.findAll('button').find((b) => b.text() === 'Delete')!.trigger('click');
+    await wrapper
+      .findAll('button')
+      .find((b) => b.text() === 'Delete')!
+      .trigger('click');
 
     const deleteButtonsAfter = wrapper.findAll('button').filter((b) => b.text() === 'Delete');
     await deleteButtonsAfter[deleteButtonsAfter.length - 1].trigger('click');

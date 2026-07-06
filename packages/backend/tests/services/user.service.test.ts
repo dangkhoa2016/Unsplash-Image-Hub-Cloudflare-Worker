@@ -129,9 +129,7 @@ describe('UserService', () => {
         password: 'password123',
       });
 
-      expect(__mockCreate).toHaveBeenCalledWith(
-        expect.objectContaining({ role: 'viewer' })
-      );
+      expect(__mockCreate).toHaveBeenCalledWith(expect.objectContaining({ role: 'viewer' }));
     });
   });
 

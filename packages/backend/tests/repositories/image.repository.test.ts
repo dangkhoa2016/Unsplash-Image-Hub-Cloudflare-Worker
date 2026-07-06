@@ -126,8 +126,8 @@ describe('ImageRepository', () => {
 
     it('should filter by tag', async () => {
       mockDb._all.mockResolvedValueOnce([{ imageId: 'img_1' }]); // tag lookup
-      mockDb._all.mockResolvedValueOnce([mockImageRow]);          // items
-      mockDb._get.mockResolvedValueOnce({ count: 1 });             // count
+      mockDb._all.mockResolvedValueOnce([mockImageRow]); // items
+      mockDb._get.mockResolvedValueOnce({ count: 1 }); // count
 
       await repo.findAll({ ...defaultOptions, tag: 'nature' });
     });

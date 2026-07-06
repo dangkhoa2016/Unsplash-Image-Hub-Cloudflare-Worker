@@ -20,18 +20,11 @@ export class SettingService {
     return this.repo.findByKey(key);
   }
 
-  async updateSingle(
-    key: string,
-    value: string,
-    updatedBy?: string | null
-  ) {
+  async updateSingle(key: string, value: string, updatedBy?: string | null) {
     return this.repo.upsert({ key, value, updatedBy });
   }
 
-  async updateBulk(
-    entries: { key: string; value: string }[],
-    updatedBy?: string | null
-  ) {
+  async updateBulk(entries: { key: string; value: string }[], updatedBy?: string | null) {
     await this.repo.bulkUpsert(entries, updatedBy);
     return this.repo.findAll(false);
   }

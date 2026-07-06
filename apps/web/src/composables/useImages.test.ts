@@ -101,7 +101,15 @@ describe('useImages', () => {
 
   it('fetches images and returns data', async () => {
     const items = [
-      { id: 'img_1', imageId: 'img_1', sourceUrl: 'https://example.com/1.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 },
+      {
+        id: 'img_1',
+        imageId: 'img_1',
+        sourceUrl: 'https://example.com/1.jpg',
+        status: 'active',
+        tags: [],
+        createdAt: 100,
+        updatedAt: 200,
+      },
     ];
     const pagination = { page: 1, limit: 20, total: 1, totalPages: 1 };
     mockList.mockResolvedValue({ items, pagination });
@@ -125,7 +133,10 @@ describe('useImages', () => {
   });
 
   it('passes filters to api.images.list', async () => {
-    mockList.mockResolvedValue({ items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } });
+    mockList.mockResolvedValue({
+      items: [],
+      pagination: { page: 1, limit: 20, total: 0, totalPages: 0 },
+    });
     const filters = ref({ page: 2, limit: 10, q: 'test' }) as Ref<ImageFilters>;
 
     setupUseImages(filters);
@@ -177,7 +188,15 @@ describe('useImageDetail', () => {
   });
 
   it('fetches image detail when id is set', async () => {
-    const image = { id: 'img_1', imageId: 'img_1', sourceUrl: 'https://example.com/1.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 };
+    const image = {
+      id: 'img_1',
+      imageId: 'img_1',
+      sourceUrl: 'https://example.com/1.jpg',
+      status: 'active',
+      tags: [],
+      createdAt: 100,
+      updatedAt: 200,
+    };
     mockGet.mockResolvedValue(image);
 
     const id = ref('img_1');

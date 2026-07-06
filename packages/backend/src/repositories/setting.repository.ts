@@ -51,10 +51,7 @@ export class SettingRepository {
       .get();
   }
 
-  async bulkUpsert(
-    entries: { key: string; value: string }[],
-    updatedBy?: string | null
-  ) {
+  async bulkUpsert(entries: { key: string; value: string }[], updatedBy?: string | null) {
     const now = Date.now();
     for (const entry of entries) {
       await this.db

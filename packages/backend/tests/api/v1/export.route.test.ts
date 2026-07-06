@@ -35,11 +35,7 @@ describe('Export Routes', () => {
       content: '{"items":[]}',
     });
 
-    const res = await app.request(
-      '/v1/export?format=json',
-      { headers: AUTH_HEADERS },
-      ENV
-    );
+    const res = await app.request('/v1/export?format=json', { headers: AUTH_HEADERS }, ENV);
 
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toBe('application/json');
@@ -49,11 +45,7 @@ describe('Export Routes', () => {
   it('should return 400 when export returns null for unsupported format', async () => {
     mockExportImages.mockResolvedValue(null);
 
-    const res = await app.request(
-      '/v1/export?format=json',
-      { headers: AUTH_HEADERS },
-      ENV
-    );
+    const res = await app.request('/v1/export?format=json', { headers: AUTH_HEADERS }, ENV);
 
     expect(res.status).toBe(400);
   });

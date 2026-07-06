@@ -75,7 +75,11 @@ describe('SettingService', () => {
     it('should upsert a single setting', async () => {
       __mockUpsert.mockResolvedValue({ key: 'site_name', value: 'New Name' });
       const result = await service.updateSingle('site_name', 'New Name', 'admin_1');
-      expect(__mockUpsert).toHaveBeenCalledWith({ key: 'site_name', value: 'New Name', updatedBy: 'admin_1' });
+      expect(__mockUpsert).toHaveBeenCalledWith({
+        key: 'site_name',
+        value: 'New Name',
+        updatedBy: 'admin_1',
+      });
       expect(result.value).toBe('New Name');
     });
   });

@@ -35,11 +35,7 @@ function reset() {
 <template>
   <slot v-if="!error" />
   <div v-else class="flex items-center justify-center p-8" role="alert">
-    <slot
-      name="fallback"
-      :error="error"
-      :reset="reset"
-    >
+    <slot name="fallback" :error="error" :reset="reset">
       <EmptyState
         :title="fallbackTitle || 'Something went wrong'"
         :description="fallbackDescription || error?.message || ''"

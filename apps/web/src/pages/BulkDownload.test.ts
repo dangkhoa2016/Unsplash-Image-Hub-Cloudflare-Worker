@@ -13,7 +13,12 @@ const messages = {
     },
     common: { loading: 'Loading…', error: 'Something went wrong.', retry: 'Retry' },
     app: { title: 'App', logout: 'Sign out', language: 'Language' },
-    nav: { dashboard: 'Dashboard', images: 'Images', bulk_download: 'Bulk Download', settings: 'Settings' },
+    nav: {
+      dashboard: 'Dashboard',
+      images: 'Images',
+      bulk_download: 'Bulk Download',
+      settings: 'Settings',
+    },
   },
 };
 

@@ -33,10 +33,16 @@ function factory() {
       plugins: [i18n],
       stubs: {
         AppShell: { template: '<div><slot /></div>' },
-        EmptyState: { template: '<div class="mock-empty" :data-description="$attrs.description"><slot name="action" /></div>' },
+        EmptyState: {
+          template:
+            '<div class="mock-empty" :data-description="$attrs.description"><slot name="action" /></div>',
+        },
         FilterBar: { name: 'FilterBar', template: '<div class="mock-filter" />' },
         ImageCard: { name: 'ImageCard', template: '<div class="mock-card" />' },
-        AppPagination: { name: 'AppPagination', template: '<div class="mock-pagination" :data-page="$attrs[\'page\']" />' },
+        AppPagination: {
+          name: 'AppPagination',
+          template: '<div class="mock-pagination" :data-page="$attrs[\'page\']" />',
+        },
       },
     },
   });
@@ -78,8 +84,26 @@ describe('Images', () => {
     const loading = ref(false);
     const data = ref({
       items: [
-        { id: 'img_1', imageId: 'img_1', filename: 'a.jpg', sourceUrl: '/a.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 },
-        { id: 'img_2', imageId: 'img_2', filename: 'b.jpg', sourceUrl: '/b.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 },
+        {
+          id: 'img_1',
+          imageId: 'img_1',
+          filename: 'a.jpg',
+          sourceUrl: '/a.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
+        {
+          id: 'img_2',
+          imageId: 'img_2',
+          filename: 'b.jpg',
+          sourceUrl: '/b.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
       ],
       pagination: { page: 1, totalPages: 2, total: 2, limit: 24 },
     });
@@ -102,7 +126,18 @@ describe('Images', () => {
   it('resets page to 1 when license changes', async () => {
     const loading = ref(false);
     const data = ref({
-      items: [{ id: 'img_1', imageId: 'img_1', filename: 'a.jpg', sourceUrl: '/a.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 }],
+      items: [
+        {
+          id: 'img_1',
+          imageId: 'img_1',
+          filename: 'a.jpg',
+          sourceUrl: '/a.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
+      ],
       pagination: { page: 1, totalPages: 3, total: 25, limit: 24 },
     });
     const error = ref(null);
@@ -123,7 +158,18 @@ describe('Images', () => {
   it('resets page to 1 when filter changes', async () => {
     const loading = ref(false);
     const data = ref({
-      items: [{ id: 'img_1', imageId: 'img_1', filename: 'a.jpg', sourceUrl: '/a.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 }],
+      items: [
+        {
+          id: 'img_1',
+          imageId: 'img_1',
+          filename: 'a.jpg',
+          sourceUrl: '/a.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
+      ],
       pagination: { page: 1, totalPages: 3, total: 25, limit: 24 },
     });
     const error = ref(null);
@@ -160,7 +206,18 @@ describe('Images', () => {
   it('shows pagination', () => {
     const loading = ref(false);
     const data = ref({
-      items: [{ id: 'img_1', imageId: 'img_1', filename: 'a.jpg', sourceUrl: '/a.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 }],
+      items: [
+        {
+          id: 'img_1',
+          imageId: 'img_1',
+          filename: 'a.jpg',
+          sourceUrl: '/a.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
+      ],
       pagination: { page: 1, totalPages: 3, total: 25, limit: 24 },
     });
     const error = ref(null);

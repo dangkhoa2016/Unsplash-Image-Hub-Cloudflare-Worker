@@ -7,7 +7,14 @@ import Dashboard from './Dashboard.vue';
 
 const { mockList, mockUseAsyncData } = vi.hoisted(() => ({
   mockList: vi.fn(),
-  mockUseAsyncData: vi.fn<(...args: any[]) => { data: Ref<any>; loading: Ref<boolean>; error: Ref<string | null>; execute: (...args: any[]) => any }>(() => ({
+  mockUseAsyncData: vi.fn<
+    (...args: any[]) => {
+      data: Ref<any>;
+      loading: Ref<boolean>;
+      error: Ref<string | null>;
+      execute: (...args: any[]) => any;
+    }
+  >(() => ({
     data: ref(null),
     loading: ref(true),
     error: ref(null),

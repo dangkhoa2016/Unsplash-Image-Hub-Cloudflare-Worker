@@ -96,13 +96,13 @@ async function executeDelete(id: string) {
       <AppSpinner size="lg" :label="t('common.loading')" class="text-brand-500" />
     </div>
 
-    <EmptyState
-      v-else-if="error"
-      :title="t('common.error')"
-      :description="error"
-    >
+    <EmptyState v-else-if="error" :title="t('common.error')" :description="error">
       <template #action>
-        <button type="button" class="text-sm px-3 py-1.5 rounded-md bg-brand-600 text-white hover:bg-brand-700" @click="load">
+        <button
+          type="button"
+          class="text-sm px-3 py-1.5 rounded-md bg-brand-600 text-white hover:bg-brand-700"
+          @click="load"
+        >
           {{ t('common.retry') }}
         </button>
       </template>
@@ -132,20 +132,33 @@ async function executeDelete(id: string) {
                 <span
                   class="inline-block px-2 py-0.5 text-xs rounded-full font-medium"
                   :class="{
-                    'bg-purple-100 text-purple-700 dark:bg-purple-700/20 dark:text-purple-100': u.role === 'admin',
-                    'bg-blue-100 text-blue-700 dark:bg-blue-700/20 dark:text-blue-100': u.role === 'user',
-                    'bg-slate-100 text-slate-600 dark:bg-slate-700/30 dark:text-slate-300': u.role === 'viewer',
+                    'bg-purple-100 text-purple-700 dark:bg-purple-700/20 dark:text-purple-100':
+                      u.role === 'admin',
+                    'bg-blue-100 text-blue-700 dark:bg-blue-700/20 dark:text-blue-100':
+                      u.role === 'user',
+                    'bg-slate-100 text-slate-600 dark:bg-slate-700/30 dark:text-slate-300':
+                      u.role === 'viewer',
                   }"
                 >
                   {{ t(`users.roles.${u.role}`) }}
                 </span>
               </td>
-              <td class="px-4 py-3 text-slate-400 text-xs">{{ new Date(u.createdAt * 1000).toLocaleDateString() }}</td>
+              <td class="px-4 py-3 text-slate-400 text-xs">
+                {{ new Date(u.createdAt * 1000).toLocaleDateString() }}
+              </td>
               <td class="px-4 py-3 text-right">
-                <button type="button" class="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 mr-1" @click="openEdit(u)">
+                <button
+                  type="button"
+                  class="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 mr-1"
+                  @click="openEdit(u)"
+                >
                   {{ t('common.edit') }}
                 </button>
-                <button type="button" class="text-xs px-2 py-1 rounded border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-700 dark:hover:bg-red-900/20" @click="confirmDelete(u.id)">
+                <button
+                  type="button"
+                  class="text-xs px-2 py-1 rounded border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-700 dark:hover:bg-red-900/20"
+                  @click="confirmDelete(u.id)"
+                >
                   {{ t('common.delete') }}
                 </button>
               </td>
@@ -156,9 +169,18 @@ async function executeDelete(id: string) {
     </template>
 
     <Teleport to="body">
-      <div v-if="showForm" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40" @click.self="showForm = false">
-        <form class="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-md w-full mx-4 p-6 space-y-4" @submit.prevent="submitForm">
-          <h2 class="text-lg font-semibold">{{ editingUser ? t('users.edit_user') : t('users.new_user') }}</h2>
+      <div
+        v-if="showForm"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+        @click.self="showForm = false"
+      >
+        <form
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-md w-full mx-4 p-6 space-y-4"
+          @submit.prevent="submitForm"
+        >
+          <h2 class="text-lg font-semibold">
+            {{ editingUser ? t('users.edit_user') : t('users.new_user') }}
+          </h2>
 
           <div>
             <label class="block text-sm font-medium mb-1">{{ t('users.email') }}</label>
@@ -176,27 +198,53 @@ async function executeDelete(id: string) {
           </div>
           <div v-if="!editingUser">
             <label class="block text-sm font-medium mb-1">{{ t('login.password') }}</label>
-            <input v-model="form.password" type="password" required minlength="8" class="input-field" />
+            <input
+              v-model="form.password"
+              type="password"
+              required
+              minlength="8"
+              class="input-field"
+            />
           </div>
 
           <div class="flex items-center gap-3 pt-2">
             <button type="submit" class="btn-primary flex-1" :disabled="saving">
-              {{ saving ? t('common.loading') : (editingUser ? t('users.save') : t('users.create')) }}
+              {{ saving ? t('common.loading') : editingUser ? t('users.save') : t('users.create') }}
             </button>
-            <button type="button" class="btn-secondary" @click="showForm = false">{{ t('users.cancel') }}</button>
+            <button type="button" class="btn-secondary" @click="showForm = false">
+              {{ t('users.cancel') }}
+            </button>
           </div>
         </form>
       </div>
 
-      <div v-if="deletingId" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40" @click.self="deletingId = null">
-        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-sm w-full mx-4 p-6 space-y-4">
+      <div
+        v-if="deletingId"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+        @click.self="deletingId = null"
+      >
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-sm w-full mx-4 p-6 space-y-4"
+        >
           <h2 class="text-lg font-semibold">{{ t('users.delete') }}</h2>
-          <p class="text-sm text-slate-500">{{ t('users.delete_confirm', { name: users?.find(u => u.id === deletingId)?.username ?? '' }) }}</p>
+          <p class="text-sm text-slate-500">
+            {{
+              t('users.delete_confirm', {
+                name: users?.find((u) => u.id === deletingId)?.username ?? '',
+              })
+            }}
+          </p>
           <div class="flex items-center gap-3">
-            <button type="button" class="btn-primary !bg-red-600 !hover:bg-red-700 flex-1" @click="executeDelete(deletingId)">
+            <button
+              type="button"
+              class="btn-primary !bg-red-600 !hover:bg-red-700 flex-1"
+              @click="executeDelete(deletingId)"
+            >
               {{ t('common.delete') }}
             </button>
-            <button type="button" class="btn-secondary" @click="deletingId = null">{{ t('common.cancel') }}</button>
+            <button type="button" class="btn-secondary" @click="deletingId = null">
+              {{ t('common.cancel') }}
+            </button>
           </div>
         </div>
       </div>

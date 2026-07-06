@@ -30,11 +30,7 @@ describe('jwt', () => {
       await signAccessToken({ sub: 'user_1', role: 'user' }, 'secret456', 3600);
 
       const exp = Math.floor(Date.now() / 1000) + 3600;
-      expect(sign).toHaveBeenCalledWith(
-        { sub: 'user_1', role: 'user', exp },
-        'secret456',
-        'HS256'
-      );
+      expect(sign).toHaveBeenCalledWith({ sub: 'user_1', role: 'user', exp }, 'secret456', 'HS256');
     });
   });
 

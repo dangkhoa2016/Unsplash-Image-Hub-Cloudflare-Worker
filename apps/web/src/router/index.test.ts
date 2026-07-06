@@ -13,11 +13,30 @@ function setupRouter() {
   const r = createRouter({
     history: createWebHistory(),
     routes: [
-      { path: '/login', name: 'login', meta: { public: true }, component: { template: '<div>login</div>' } as any },
-      { path: '/dashboard', name: 'dashboard', component: { template: '<div>dashboard</div>' } as any },
+      {
+        path: '/login',
+        name: 'login',
+        meta: { public: true },
+        component: { template: '<div>login</div>' } as any,
+      },
+      {
+        path: '/dashboard',
+        name: 'dashboard',
+        component: { template: '<div>dashboard</div>' } as any,
+      },
       { path: '/images', name: 'images', component: { template: '<div>images</div>' } as any },
-      { path: '/settings', name: 'settings', meta: { admin: true }, component: { template: '<div>settings</div>' } as any },
-      { path: '/users', name: 'users', meta: { admin: true }, component: { template: '<div>users</div>' } as any },
+      {
+        path: '/settings',
+        name: 'settings',
+        meta: { admin: true },
+        component: { template: '<div>settings</div>' } as any,
+      },
+      {
+        path: '/users',
+        name: 'users',
+        meta: { admin: true },
+        component: { template: '<div>users</div>' } as any,
+      },
     ],
   });
 

@@ -19,7 +19,13 @@ export const useToastStore = defineStore('toast', {
   actions: {
     addToast(type: ToastType, title: string, opts?: { message?: string; duration?: number }) {
       const id = `toast_${++seq}_${Date.now()}`;
-      const toast: Toast = { id, type, title, message: opts?.message, duration: opts?.duration ?? 4000 };
+      const toast: Toast = {
+        id,
+        type,
+        title,
+        message: opts?.message,
+        duration: opts?.duration ?? 4000,
+      };
       this.toasts.push(toast);
       if (toast.duration > 0) {
         setTimeout(() => this.removeToast(id), toast.duration);

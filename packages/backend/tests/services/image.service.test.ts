@@ -177,7 +177,7 @@ describe('ImageService', () => {
 
       const updatedFind = { ...mockImageRow, title: 'Updated Title' };
       __mockFindById.mockResolvedValueOnce(mockImageRow); // first call - exists check
-      __mockFindById.mockResolvedValueOnce(updatedFind);  // after update re-fetch
+      __mockFindById.mockResolvedValueOnce(updatedFind); // after update re-fetch
 
       const result = await service.update('img_1', { title: 'Updated Title' });
 

@@ -9,7 +9,12 @@ import { useAsyncData } from '@/composables/useAsyncData';
 
 const { t } = useI18n();
 
-const { data: stats, loading, error, execute: load } = useAsyncData(async () => {
+const {
+  data: stats,
+  loading,
+  error,
+  execute: load,
+} = useAsyncData(async () => {
   const list = await api.images.list({ page: 1, limit: 1 });
   return {
     images: list.pagination.total,
@@ -29,11 +34,7 @@ onMounted(load);
       <AppSpinner size="lg" :label="t('common.loading')" class="text-brand-500" />
     </div>
 
-    <EmptyState
-      v-else-if="error"
-      :title="t('common.error')"
-      :description="error"
-    >
+    <EmptyState v-else-if="error" :title="t('common.error')" :description="error">
       <template #action>
         <button
           type="button"

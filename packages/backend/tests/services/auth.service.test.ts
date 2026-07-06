@@ -159,12 +159,18 @@ describe('AuthService', () => {
   describe('rotateRefreshToken', () => {
     it('should throw INVALID_REFRESH_TOKEN when token not found', async () => {
       mockDb._get.mockResolvedValue(undefined);
-      await expect(service.rotateRefreshToken('old_token')).rejects.toThrow('INVALID_REFRESH_TOKEN');
+      await expect(service.rotateRefreshToken('old_token')).rejects.toThrow(
+        'INVALID_REFRESH_TOKEN'
+      );
     });
 
     it('should throw TOKEN_REUSE_DETECTED and revoke family when token revoked', async () => {
       mockDb._get.mockResolvedValue({
-        id: 'rt_1', revokedAt: 1000, familyId: 'fam_1', userId: 'user_1', expiresAt: 9999999999999,
+        id: 'rt_1',
+        revokedAt: 1000,
+        familyId: 'fam_1',
+        userId: 'user_1',
+        expiresAt: 9999999999999,
       });
       await expect(service.rotateRefreshToken('old_token')).rejects.toThrow('TOKEN_REUSE_DETECTED');
       expect(__mockRevokeFamily).toHaveBeenCalledWith('fam_1');
@@ -172,8 +178,13 @@ describe('AuthService', () => {
 
     it('should throw USER_INACTIVE when user is inactive', async () => {
       mockDb._get.mockResolvedValue({
-        id: 'rt_1', revokedAt: null, familyId: 'fam_1', userId: 'user_1', expiresAt: 9999999999999,
-        deviceInfo: null, ip: null,
+        id: 'rt_1',
+        revokedAt: null,
+        familyId: 'fam_1',
+        userId: 'user_1',
+        expiresAt: 9999999999999,
+        deviceInfo: null,
+        ip: null,
       });
       __mockFindById.mockResolvedValue({ ...mockUser, isActive: 0 as const });
       await expect(service.rotateRefreshToken('old_token')).rejects.toThrow('USER_INACTIVE');
@@ -181,8 +192,13 @@ describe('AuthService', () => {
 
     it('should rotate tokens and revoke old one', async () => {
       mockDb._get.mockResolvedValue({
-        id: 'rt_1', revokedAt: null, familyId: 'fam_1', userId: 'user_1', expiresAt: 9999999999999,
-        deviceInfo: null, ip: null,
+        id: 'rt_1',
+        revokedAt: null,
+        familyId: 'fam_1',
+        userId: 'user_1',
+        expiresAt: 9999999999999,
+        deviceInfo: null,
+        ip: null,
       });
       __mockFindById.mockResolvedValue(mockUser);
 

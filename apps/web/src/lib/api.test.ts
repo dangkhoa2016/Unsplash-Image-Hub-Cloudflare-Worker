@@ -52,7 +52,9 @@ describe('api', () => {
 
   it('api.images.list constructs correct URL', async () => {
     mockFetch.mockResolvedValue(
-      mockResponse({ data: { items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } } })
+      mockResponse({
+        data: { items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } },
+      })
     );
 
     await api.images.list({ page: 2, limit: 10, q: 'test' });
@@ -139,20 +141,48 @@ describe('api', () => {
 
   it('api.users.create sends POST with correct body', async () => {
     mockFetch.mockResolvedValue(
-      mockResponse({ data: { id: 'u1', email: 'a@b.com', username: 'a', role: 'user', createdAt: 1, updatedAt: 2 } })
+      mockResponse({
+        data: {
+          id: 'u1',
+          email: 'a@b.com',
+          username: 'a',
+          role: 'user',
+          createdAt: 1,
+          updatedAt: 2,
+        },
+      })
     );
 
-    const res = await api.users.create({ email: 'a@b.com', username: 'a', password: 'secret', role: 'user' });
+    const res = await api.users.create({
+      email: 'a@b.com',
+      username: 'a',
+      password: 'secret',
+      role: 'user',
+    });
 
     expect(mockFetch.mock.calls[0][0]).toContain('/api/v1/users');
     expect(mockFetch.mock.calls[0][1].method).toBe('POST');
-    expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toEqual({ email: 'a@b.com', username: 'a', password: 'secret', role: 'user' });
+    expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toEqual({
+      email: 'a@b.com',
+      username: 'a',
+      password: 'secret',
+      role: 'user',
+    });
     expect(res).toMatchObject({ id: 'u1' });
   });
 
   it('api.users.update sends PATCH with correct body', async () => {
     mockFetch.mockResolvedValue(
-      mockResponse({ data: { id: 'u1', email: 'a@b.com', username: 'a', role: 'admin', createdAt: 1, updatedAt: 2 } })
+      mockResponse({
+        data: {
+          id: 'u1',
+          email: 'a@b.com',
+          username: 'a',
+          role: 'admin',
+          createdAt: 1,
+          updatedAt: 2,
+        },
+      })
     );
 
     await api.users.update('u1', { role: 'admin' });
@@ -212,7 +242,20 @@ describe('api', () => {
   });
 
   it('api.images.get sends GET with id', async () => {
-    mockFetch.mockResolvedValue(mockResponse({ data: { id: 'img_1', imageId: 'img_1', filename: 'a.jpg', sourceUrl: '/a.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 } }));
+    mockFetch.mockResolvedValue(
+      mockResponse({
+        data: {
+          id: 'img_1',
+          imageId: 'img_1',
+          filename: 'a.jpg',
+          sourceUrl: '/a.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
+      })
+    );
 
     const res = await api.images.get('img_1');
 
@@ -221,13 +264,29 @@ describe('api', () => {
   });
 
   it('api.images.create sends POST with correct body', async () => {
-    mockFetch.mockResolvedValue(mockResponse({ data: { id: 'img_new', imageId: 'img_new', filename: 'new.jpg', sourceUrl: '/new.jpg', status: 'active', tags: [], createdAt: 100, updatedAt: 200 } }));
+    mockFetch.mockResolvedValue(
+      mockResponse({
+        data: {
+          id: 'img_new',
+          imageId: 'img_new',
+          filename: 'new.jpg',
+          sourceUrl: '/new.jpg',
+          status: 'active',
+          tags: [],
+          createdAt: 100,
+          updatedAt: 200,
+        },
+      })
+    );
 
     const res = await api.images.create({ filename: 'new.jpg', sourceUrl: '/new.jpg' });
 
     expect(mockFetch.mock.calls[0][0]).toContain('/api/v1/images');
     expect(mockFetch.mock.calls[0][1].method).toBe('POST');
-    expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toEqual({ filename: 'new.jpg', sourceUrl: '/new.jpg' });
+    expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toEqual({
+      filename: 'new.jpg',
+      sourceUrl: '/new.jpg',
+    });
     expect(res).toMatchObject({ id: 'img_new' });
   });
 
@@ -242,7 +301,13 @@ describe('api', () => {
   });
 
   it('api.users.list sends GET', async () => {
-    mockFetch.mockResolvedValue(mockResponse({ data: [{ id: 'u1', email: 'a@b.com', username: 'a', role: 'user', createdAt: 1, updatedAt: 2 }] }));
+    mockFetch.mockResolvedValue(
+      mockResponse({
+        data: [
+          { id: 'u1', email: 'a@b.com', username: 'a', role: 'user', createdAt: 1, updatedAt: 2 },
+        ],
+      })
+    );
 
     const res = await api.users.list();
 
@@ -252,7 +317,18 @@ describe('api', () => {
   });
 
   it('api.users.get sends GET with id', async () => {
-    mockFetch.mockResolvedValue(mockResponse({ data: { id: 'u1', email: 'a@b.com', username: 'a', role: 'user', createdAt: 1, updatedAt: 2 } }));
+    mockFetch.mockResolvedValue(
+      mockResponse({
+        data: {
+          id: 'u1',
+          email: 'a@b.com',
+          username: 'a',
+          role: 'user',
+          createdAt: 1,
+          updatedAt: 2,
+        },
+      })
+    );
 
     const res = await api.users.get('u1');
 
@@ -350,7 +426,11 @@ describe('api', () => {
   });
 
   it('filters out empty query values', async () => {
-    mockFetch.mockResolvedValue(mockResponse({ data: { items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } } }));
+    mockFetch.mockResolvedValue(
+      mockResponse({
+        data: { items: [], pagination: { page: 1, limit: 20, total: 0, totalPages: 0 } },
+      })
+    );
 
     await api.images.list({ page: 1, limit: 20, q: '', license: '', tag: undefined });
 

@@ -56,7 +56,14 @@ describe('ImageCard', () => {
   });
 
   it('handles missing optional fields (null width/height)', () => {
-    const wrapper = factory({ ...baseImage, width: null, height: null, sizeBytes: null, license: null, status: null });
+    const wrapper = factory({
+      ...baseImage,
+      width: null,
+      height: null,
+      sizeBytes: null,
+      license: null,
+      status: null,
+    });
     expect(wrapper.text()).toContain('photo.jpg');
     expect(wrapper.text()).toContain('\u2014');
     expect(wrapper.text()).not.toContain('200 KB');

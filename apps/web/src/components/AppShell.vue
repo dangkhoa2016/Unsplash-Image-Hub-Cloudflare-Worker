@@ -79,12 +79,7 @@ const onKeydown = (e: KeyboardEvent) => {
             aria-label="Toggle navigation menu"
             @click="mobileOpen = !mobileOpen"
           >
-            <svg
-              class="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 v-if="!mobileOpen"
                 stroke-linecap="round"
@@ -121,7 +116,9 @@ const onKeydown = (e: KeyboardEvent) => {
             {{ t(item.key) }}
           </RouterLink>
         </nav>
-        <div class="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 mt-2">
+        <div
+          class="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 mt-2"
+        >
           <span class="text-sm text-slate-500 dark:text-slate-400">{{ auth.user?.username }}</span>
           <button
             type="button"
@@ -143,7 +140,9 @@ const onKeydown = (e: KeyboardEvent) => {
     >
       <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
         <span>v0.1.0 · Cloudflare Worker + Vue 3 + Tailwind v4</span>
-        <span>env: <code class="font-mono">{{ mode }}</code></span>
+        <span
+          >env: <code class="font-mono">{{ mode }}</code></span
+        >
       </div>
     </footer>
   </div>

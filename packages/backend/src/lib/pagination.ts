@@ -5,7 +5,11 @@ export interface PaginationParams {
   limit: number;
 }
 
-export function buildPagination(page: number, limit: number, total: number): PaginatedResponse<never>['pagination'] {
+export function buildPagination(
+  page: number,
+  limit: number,
+  total: number
+): PaginatedResponse<never>['pagination'] {
   return {
     page,
     limit,
