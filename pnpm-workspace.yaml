@@ -4,7 +4,7 @@ packages:
 allowBuilds:
   esbuild: false
   sharp: false
-  vue-demi: set this to true or false
+  vue-demi: true
   workerd: false
 minimumReleaseAgeExclude:
   - '@cloudflare/workers-types@5.20260703.1'
