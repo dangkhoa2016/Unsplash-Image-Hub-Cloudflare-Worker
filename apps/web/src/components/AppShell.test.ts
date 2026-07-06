@@ -80,34 +80,34 @@ describe('AppShell', () => {
     expect(btn.exists()).toBe(true);
 
     await btn.trigger('click');
-    expect(wrapper.vm.mobileOpen).toBe(true);
+    expect((wrapper.vm as any).mobileOpen).toBe(true);
 
     await btn.trigger('click');
-    expect(wrapper.vm.mobileOpen).toBe(false);
+    expect((wrapper.vm as any).mobileOpen).toBe(false);
   });
 
   it('closes mobile menu on nav item click', async () => {
     const wrapper = factory(true);
-    wrapper.vm.mobileOpen = true;
+    (wrapper.vm as any).mobileOpen = true;
 
-    wrapper.vm.onNavClick();
-    expect(wrapper.vm.mobileOpen).toBe(false);
+    (wrapper.vm as any).onNavClick();
+    expect((wrapper.vm as any).mobileOpen).toBe(false);
   });
 
   it('closes mobile menu on Escape key', async () => {
     const wrapper = factory(true);
-    wrapper.vm.mobileOpen = true;
+    (wrapper.vm as any).mobileOpen = true;
 
     await wrapper.trigger('keydown', { key: 'Escape' });
-    expect(wrapper.vm.mobileOpen).toBe(false);
+    expect((wrapper.vm as any).mobileOpen).toBe(false);
   });
 
   it('closes mobile menu on logout', async () => {
     const wrapper = factory(true);
-    wrapper.vm.mobileOpen = true;
+    (wrapper.vm as any).mobileOpen = true;
 
-    await wrapper.vm.onLogout();
-    expect(wrapper.vm.mobileOpen).toBe(false);
+    await (wrapper.vm as any).onLogout();
+    expect((wrapper.vm as any).mobileOpen).toBe(false);
   });
 
   it('shows username for authenticated user', () => {

@@ -1,28 +1,31 @@
-31 matches in 1 files:
-
-1:{
-2:"name": "@app/api",
-3:"version": "0.1.0",
-4:"private": true,
-5:"type": "module",
-6:"scripts": {
-7:"dev": "wrangler dev --port 8786 --inspector-port 9230",
-8:"deploy": "wrangler deploy",
-9:"typecheck": "tsc --noEmit",
-10:"db:migrate": "tsx db/migrate.ts apply",
-11:"db:rollback": "tsx db/migrate.ts rollback",
-12:"db:status": "tsx db/migrate.ts status",
-13:"db:seed": "tsx db/seed.ts",
-14:"db:reset": "tsx db/migrate.ts reset",
-15:"admin:create": "tsx scripts/admin-create.ts"
-16:},
-17:"dependencies": {
-18:"@app/shared": "workspace:*",
-19:"hono": "^4.12.27",
-21:"jose": "^6.2.3",
-22:"zod": "^4.4.3"
-23:},
-24:"devDependencies": {
-25:"@cloudflare/workers-types": "^5.20260703.1",
-26:"@types/node": "^26.1.0",
-  +6 more in apps/api/package.json [see remaining: tail -n +26 ~/.local/share/rtk/tee/1783434785_grep_0_apps_api_package_json.log]
+{
+  "name": "@app/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8786 --inspector-port 9230",
+    "deploy": "wrangler deploy",
+    "db:migrate": "tsx db/migrate.ts apply",
+    "db:rollback": "tsx db/migrate.ts rollback",
+    "db:status": "tsx db/migrate.ts status",
+    "db:seed": "tsx db/seed.ts",
+    "db:reset": "tsx db/migrate.ts reset",
+    "db:inspect": "tsx db/inspect.ts",
+    "admin:create": "tsx scripts/admin-create.ts"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "hono": "^4.12.27",
+    "jose": "^6.2.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260703.1",
+    "@types/node": "^26.1.0",
+    "minimatch": "^10.2.5",
+    "tsx": "^4.22.5",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.107.0"
+  }
+}

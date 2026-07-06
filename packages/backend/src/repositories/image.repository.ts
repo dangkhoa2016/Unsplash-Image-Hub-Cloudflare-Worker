@@ -12,7 +12,7 @@ export interface ImageListOptions {
   sort: 'newest' | 'oldest' | 'largest' | 'smallest';
 }
 
-const IMAGE_STATUS_ENUM = ['active', 'archived', 'pending'] as const;
+type ImageStatus = 'active' | 'archived' | 'pending';
 
 export class ImageRepository {
   constructor(private db: DB) {}
@@ -31,7 +31,7 @@ export class ImageRepository {
     }
 
     if (options.status && options.status !== 'all') {
-      const status = options.status as (typeof IMAGE_STATUS_ENUM)[number];
+      const status = options.status as ImageStatus;
       conditions.push(eq(images.status, status));
     }
 

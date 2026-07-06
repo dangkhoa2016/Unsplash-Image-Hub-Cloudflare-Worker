@@ -12,7 +12,7 @@ export function useExport() {
   const downloadMutation = useMutation({
     mutationFn: async (filters: ExportFilters) => {
       const result = await api.export.download(
-        filters as Record<string, string | number | boolean | undefined>
+        filters as unknown as Record<string, string | number | boolean | undefined>
       );
       const blob = new Blob([result], { type: 'text/plain' });
       const url = URL.createObjectURL(blob);

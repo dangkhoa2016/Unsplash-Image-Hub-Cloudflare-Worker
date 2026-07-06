@@ -1,7 +1,7 @@
 import type { ExportProvider } from './provider';
 
 function escapeCsv(val: string | number | null | undefined): string {
-  if (val == null) return '';
+  if (val === null || val === undefined) return '';
   const str = String(val);
   if (str.includes(',') || str.includes('"') || str.includes('\n')) {
     return `"${str.replace(/"/g, '""')}"`;
