@@ -9,8 +9,15 @@ dist/
 .worker/
 .turbo
 
+coverage/
 temp
 docs/superpowers
+
+# local D1 migration state (regenerated each run)
+apps/api/db/.migrations.state.json
+apps/api/db/.tmp-*.sql
+apps/api/scripts/.tmp-*.sql
+
 
 # editors
 .vscode/
