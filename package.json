@@ -11,6 +11,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,vue,json,md,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,vue,json,md,yaml}\"",
     "test": "turbo run test",
+    "prepare": "husky",
     "db:migrate": "pnpm --filter @app/api run db:migrate",
     "db:seed": "pnpm --filter @app/api run db:seed",
     "admin:create": "pnpm --filter @app/api run admin:create",
@@ -24,10 +25,26 @@
   "engines": {
     "node": ">=20"
   },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.vue": [
+      "prettier --write"
+    ],
+    "*.{json,md,yaml}": [
+      "prettier --write"
+    ]
+  },
   "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@typescript-eslint/eslint-plugin": "^8.62.1",
     "@typescript-eslint/parser": "^8.62.1",
     "eslint": "^10.6.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
     "prettier": "^3.4.0",
     "turbo": "^2.4.0",
     "typescript": "^5.7.0",
